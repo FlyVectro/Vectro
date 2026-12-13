@@ -579,6 +579,43 @@ textarea.in{min-height:80px;resize:vertical}
 .lg-foot{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;font-size:11px;color:#77736a;letter-spacing:.04em}
 .lg-foot span{display:inline-flex}
 @media (min-width:700px){.lg-hero{min-height:52vh}.lg-sym{right:10%;top:80px;width:240px;height:240px}.lg-head{margin-top:60px}}
+
+/* ===== portal do síndico ===== */
+.lg-papel{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:4px}
+.lg-papel button{padding:11px 10px!important}
+.lg-papel button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--preto2);border:1px solid var(--linha);border-radius:14px;padding:12px;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.lg-papel svg{width:22px;height:22px;fill:none;stroke:var(--azul);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:4px}
+.lg-papel b{font-size:14px}.lg-papel span{font-size:11px;color:var(--bege)}
+.lg-papel button.on{border-color:var(--amarelo);background:rgba(255,227,17,.08)}
+.lg-papel button.on svg{stroke:var(--amarelo)}
+.sd-hero h1{font-size:30px}
+.sd-obra{cursor:pointer;transition:transform .15s,border-color .2s}
+.sd-obra:active{transform:scale(.985)}
+.sd-top{display:flex;gap:14px;align-items:center}
+.sd-n{font-size:19px;font-weight:700}
+.sd-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.sd-kp div{background:var(--preto3);border-radius:12px;padding:10px}
+.sd-kp span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--bege)}
+.sd-kp b{display:block;font-size:14px;margin-top:3px}
+.sd-ok{color:var(--verde)}
+.sd-cta{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--linha);font-weight:600;color:var(--amarelo);font-size:14px}
+.sd-cta span{font-size:22px}
+.user-row .vinc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.user-row.sind{align-items:flex-start}
+.u-acoes{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+
+.modal.sheet{justify-content:flex-end;padding:0;background:rgba(0,0,0,.6)}
+.sheet-box{width:100%;max-width:560px;background:var(--preto2);border:1px solid var(--linha);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));animation:sobe .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}}
+.sheet-ic{width:46px;height:46px;border-radius:50%;background:var(--verde);color:var(--preto);display:grid;place-items:center}
+.sheet-ic .ic{width:24px;height:24px;stroke-width:2.4}
+.sheet-box h3{font-size:22px;margin-top:12px}
+.sheet-box>p{margin-top:6px;font-size:14px}
+.sheet-list{margin-top:14px;display:grid;gap:8px}
+.sheet-u{background:var(--preto3);border-radius:12px;padding:12px}
+.sheet-u b{display:block}.sheet-u span{display:block;font-size:13px;color:var(--bege);margin-top:3px}
+.sheet-chk{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px}
+.sheet-chk input{width:18px;height:18px;accent-color:var(--amarelo)}
 /* impressão */
 #print{display:none}
 @media print{
@@ -676,7 +713,7 @@ const fmtNum = n => Number(n||0).toLocaleString("pt-BR",{maximumFractionDigits:1
 const minutos = h => { if(!h) return null; const [a,b]=h.split(":").map(Number); return a*60+b; };
 const duracao = (i,f) => { const a=minutos(i), b=minutos(f); if(a==null||b==null||b<=a) return ""; const m=b-a; return `${Math.floor(m/60)}h${pad(m%60)}`; };
 const rid = (n=24) => { const a="abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s=""; crypto.getRandomValues(new Uint8Array(n)).forEach(x=>s+=a[x%a.length]); return s; };
-function toast(msg){ const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2400); }
+function toast(msg){ document.querySelectorAll(".toast").forEach(x=>x.remove()); const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2400); }
 const baseURL = () => location.origin + location.pathname;
 function quando(iso){
   const h=hojeISO();
@@ -827,7 +864,9 @@ function criarDemo(){
     usuarios: {
       demoAdmin:{nome:"Luigi (admin)", email:"admin@vectro.demo", papel:"admin", aprovado:true},
       p2:{nome:"Ana", email:"ana@vectro.demo", papel:"piloto", aprovado:true},
-      p3:{nome:"Novo piloto", email:"novo@vectro.demo", papel:"piloto", aprovado:false}
+      p3:{nome:"Novo piloto", email:"novo@vectro.demo", papel:"piloto", aprovado:false},
+      sind1:{nome:"Carlos Mendes", email:"sindico@vectro.demo", papel:"sindico", aprovado:true, paineis:{demoCuracao:"demoSindico"}},
+      sind2:{nome:"Marina (síndica)", email:"marina@vectro.demo", papel:"sindico", aprovado:false}
     },
     obras: {
       demoCuracao:{nome:"Residencial Curaçao", endereco:"Joinville · SC", contratante:"Condomínio Residencial Curaçao", responsavel:"Luigi · Vectro",
@@ -874,8 +913,8 @@ function criarDemo(){
   const sub = (col,id) => (mem[col][id] ||= []);
   return {
     onAuth(cb){ cbs.push(cb); setTimeout(()=>cb(user),0); },
-    async login(){ user={uid:"demoAdmin"}; cbs.forEach(c=>c(user)); },
-    async cadastrar(){ user={uid:"demoAdmin"}; cbs.forEach(c=>c(user)); },
+    async login(e){ user={uid: /sindic/i.test(e||"")?"sind1": /pilot/i.test(e||"")?"p2":"demoAdmin"}; cbs.forEach(c=>c(user)); },
+    async cadastrar(nome,e,s,papel){ user={uid: papel==="sindico"?"sind1":"demoAdmin"}; cbs.forEach(c=>c(user)); },
     async resetSenha(){},
     async sair(){ user=null; cbs.forEach(c=>c(user)); },
     async perfil(uid){ return mem.usuarios[uid]? C(mem.usuarios[uid]) : null; },
@@ -887,6 +926,7 @@ function criarDemo(){
     async criarObra(d){ const id=rid(20), chave=rid(24); mem.obras[id]={...C(d),criadoEm:Date.now()}; mem.privado[id]={chave}; mem.paineis[chave]={obraId:id}; return id; },
     async privado(id){ return C(mem.privado[id]||{}); },
     async painel(chave){ return mem.paineis[chave]? C(mem.paineis[chave]) : null; },
+    async delPainel(chave){ delete mem.paineis[chave]; },
     async lista(col,id){ return C(sub(col,id)); },
     async add(col,id,d){ sub(col,id).push({id:rid(10),criadoEm:Date.now(),...C(d)}); },
     async del(col,id,doc){ mem[col][id]=sub(col,id).filter(x=>x.id!==doc); }
@@ -906,9 +946,9 @@ async function criarFirebase(){
   return {
     onAuth(cb){ A.onAuthStateChanged(auth,cb); },
     login:(e,s)=>A.signInWithEmailAndPassword(auth,e,s),
-    async cadastrar(nome,e,s){
+    async cadastrar(nome,e,s,papel){
       const c=await A.createUserWithEmailAndPassword(auth,e,s);
-      await setDoc(doc(db,"usuarios",c.user.uid),{nome,email:e,papel:"piloto",aprovado:false,criadoEm:serverTimestamp()});
+      await setDoc(doc(db,"usuarios",c.user.uid),{nome,email:e,papel:["sindico","admin"].includes(papel)?papel:"piloto",aprovado:false,criadoEm:serverTimestamp()});
     },
     resetSenha:e=>A.sendPasswordResetEmail(auth,e),
     sair:()=>A.signOut(auth),
@@ -927,6 +967,7 @@ async function criarFirebase(){
     },
     async privado(id){ const s=await getDoc(doc(db,"obras",id,"privado","info")); return s.exists()? s.data() : {}; },
     async painel(chave){ const s=await getDoc(doc(db,"paineis",chave)); return s.exists()? s.data() : null; },
+    delPainel:chave=>deleteDoc(doc(db,"paineis",chave)),
     lista:(col,id)=>lista(ref(col,id)),
     add:(col,id,d)=>addDoc(ref(col,id),{...d,criadoEm:Date.now()}),
     del:(col,id,d)=>deleteDoc(doc(ref(col,id),d))
@@ -1426,7 +1467,8 @@ function topo(rotulo, direita=""){
     <div class="dir">${direita}</div>
   </div></div>`;
 }
-const rotuloEquipe = () => !S.perfil?"Equipe":S.perfil.papel==="admin"?"Administração":"Pilotagem";
+const ehSindico = () => S.perfil?.papel==="sindico";
+const rotuloEquipe = () => !S.perfil?"Equipe":S.perfil.papel==="admin"?"Administração":ehSindico()?"Portal do síndico":"Pilotagem";
 
 function simboloLogin(){
   const cx=100, cy=100, R=74, span=40;
@@ -1451,8 +1493,13 @@ function telaLogin(){
     </section>
     <section class="lg-card">
       <div class="lg-tabs"><button class="${cad?"":"on"}" data-act="${cad?"alternarCad":""}">Entrar</button><button class="${cad?"on":""}" data-act="${cad?"":"alternarCad"}">Criar conta</button><i style="transform:translateX(${cad?"100%":"0"})"></i></div>
-      <p class="lg-sub">${cad?"Crie sua conta de equipe. A administração libera o acesso.":"Área da equipe Vectro: pilotagem e administração."}</p>
-      ${cad?`<label class="lg-in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><input id="lnome" placeholder="Seu nome" autocomplete="name"></label>`:""}
+      <p class="lg-sub">${cad?"Escolha seu perfil. A Vectro libera o acesso em seguida.":"Equipe Vectro e síndicos: entre com seu e-mail."}</p>
+      ${cad?`<div class="lg-papel">
+          <button type="button" class="${(S.form.papel||"piloto")==="piloto"?"on":""}" data-papel="piloto"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="6.5" r="2.5"/><circle cx="18.5" cy="6.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><b>Sou piloto</b><span>Equipe Vectro</span></button>
+          <button type="button" class="${S.form.papel==="sindico"?"on":""}" data-papel="sindico"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M8 11h2M14 11h2"/></svg><b>Sou síndico</b><span>Ou contratante</span></button>
+          <button type="button" class="${S.form.papel==="admin"?"on":""}" data-papel="admin"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Sou sócio</b><span>Administração</span></button>
+        </div>
+        <label class="lg-in"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><input id="lnome" placeholder="Seu nome" autocomplete="name"></label>`:""}
       <label class="lg-in"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="lemail" type="email" placeholder="E-mail" autocomplete="email"></label>
       <label class="lg-in"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="lsenha" type="password" placeholder="Senha${cad?" (mín. 6)":""}" autocomplete="${cad?"new-password":"current-password"}"><button type="button" class="lg-eye" data-act="verSenha" aria-label="Mostrar senha"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
       <button class="lg-btn" data-act="${cad?"cadastrar":"entrar"}"><span>${cad?"Criar conta":"Entrar"}</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -1486,11 +1533,37 @@ function telaPendente(){
   return topo("Equipe",`<button class="icon-btn" data-act="sair">Sair</button>`)+`<div class="wrap center-screen" style="text-align:center">
     <div class="spin" style="animation-duration:2.4s"></div>
     <h2>Aguardando liberação</h2>
-    <p class="muted" style="margin-top:8px">Sua conta foi criada. Assim que a administração liberar, toque em verificar.</p>
+    <p class="muted" style="margin-top:8px">${S.perfil?.papel==="admin"?"Sua conta de sócio foi criada. Outro administrador precisa liberar o seu acesso na aba Equipe. Depois, toque em verificar.":S.perfil?.papel==="sindico"?"Sua conta de síndico foi criada. Assim que a Vectro liberar e vincular o seu condomínio, toque em verificar.":"Sua conta foi criada. Assim que a administração liberar, toque em verificar."}</p>
     <button class="btn sec" data-act="recarregar">Verificar de novo</button>
   </div>`;
 }
+function telaSindicoHome(){
+  const nome=(S.perfil.nome||"").split(" ")[0];
+  const h=new Date().getHours(), saud=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
+  let html = topo("Portal do síndico",`<button class="icon-btn" data-act="sair">Sair</button>`)+`<div class="wrap">
+    <section class="cab sd-hero rv">
+      <div class="cab-deco" aria-hidden="true"></div>
+      <div class="pills"><span class="pill on"><span class="dot"></span>Acesso exclusivo</span></div>
+      <h1>${saud}, ${esc(nome)}.</h1>
+      <div class="end">Acompanhe em tempo real a limpeza da fachada do seu condomínio.</div>
+    </section>`;
+  if(!S.obras.length){
+    html+=`<div class="card vazio rv">Nenhum condomínio vinculado ainda. Assim que a Vectro vincular o seu prédio, ele aparece aqui.</div>`;
+  } else {
+    html+=secao(S.obras.length>1?"Seus condomínios":"Seu condomínio");
+    html+=S.obras.map(o=>{ const c=o._calc, st=statusAgora(o), pz=situacaoPrazo(o,c);
+      return `<div class="card sd-obra rv" data-abrir="${o.id}">
+        <div class="sd-top"><div class="ring" style="--p:${Math.round(c.pct)}"><b>${Math.round(c.pct)}%</b></div>
+          <div style="flex:1;min-width:0"><div class="sd-n">${esc(o.nome)}</div><div class="small muted">${esc(o.endereco||"")}</div>
+          <div class="ob-live ${st.tipo==="op"?"":"n"}">${st.tipo==="op"?'<span class="dot" style="width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.4s infinite"></span>':""}${esc(st.titulo)}</div></div></div>
+        <div class="sd-kp"><div><span>Área limpa</span><b>${fmtNum(c.feitoTot)} m²</b></div><div><span>Previsão</span><b>${o.previsaoFim?fmtCurta(o.previsaoFim):"—"}</b></div><div><span>Prazo</span><b class="${pz.cl==="warn"?"g-Média":pz.cl==="ok"?"sd-ok":""}">${esc(pz.txt.split(" (")[0])}</b></div></div>
+        <div class="sd-cta">Abrir relatório completo <span>›</span></div>
+      </div>`; }).join("");
+  }
+  return html+`<div class="rodape"><img src="${IMG.WM_BEGE}" alt="Vectro"><div>Limpeza de fachada com drone</div></div></div>`;
+}
 function telaLista(){
+  if(ehSindico()) return telaSindicoHome();
   const adm=S.perfil.papel==="admin", abaL=S.form.abaLista||"obras";
   let h = topo(rotuloEquipe(),`<button class="icon-btn" data-act="sair">Sair</button>`)+`<div class="wrap">
     <div class="titulo-obra"><div class="muted small">Olá, ${esc(S.perfil.nome?.split(" ")[0]||"")}</div><h1>${adm?"Obras":"Suas obras"}</h1></div>`;
@@ -1626,7 +1699,8 @@ function telaAcao(){
     <div class="card"><h3>Planejado</h3>${blocoCrono(o,{completo:true,equipe:true})}</div>
     <div class="card"><h3>Previsão e situação</h3>
       <label class="f" style="margin-top:0"><span>Previsão de término</span><input class="in" type="date" id="dprev" value="${o.previsaoFim||""}"></label>
-      <label class="f"><span>Situação da obra</span><select class="in" id="dstatus">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v}</option>`).join("")}</select></label>
+      <label class="f"><span>Situação da obra</span><select class="in" id="dstatus">${Object.entries(STATUS).filter(([k])=>k!=="concluida"||S.perfil.papel==="admin"||o.status==="concluida").map(([k,v])=>`<option value="${k}" ${o.status===k?"selected":""}>${v}</option>`).join("")}</select></label>
+      ${S.perfil.papel!=="admin"?`<p class="small muted" style="margin-top:6px">Para concluir a obra, peça a um sócio da administração.</p>`:""}
       <button class="btn sec" data-act="salvarPrev">Atualizar</button></div>`;
   return "";
 }
@@ -1874,6 +1948,7 @@ function imprimir(html, tamanho){
 window.addEventListener("afterprint",()=>{ document.body.classList.remove("print-doc","print-rel"); });
 
 function telaObra(){
+  if(ehSindico()) return topo("Portal do síndico",`<button class="icon-btn" data-act="voltar">‹ Início</button><button class="icon-btn" data-act="relatorioPDF">${icon("pdf")} PDF</button>`)+`<div class="wrap pg-sindico">${paginaSindico()}</div>`;
   const adm=S.perfil.papel==="admin";
   const abas=[["op","Operação"],["painel","Visão do síndico"],["moradores","Visão dos moradores"],...(adm?[["config","Configurar"],["links","Links e comunicados"]]:[])];
   let h = topo(rotuloEquipe(),`<button class="icon-btn" data-act="voltar">‹ Obras</button>`)+`<div class="wrap">`;
@@ -1922,7 +1997,7 @@ function renderInterno(){
   }
   if(!S.user){ app.innerHTML=telaLogin(); ligarLogin(); return; }
   if(!S.perfil || !S.perfil.aprovado){ app.innerHTML=telaPendente(); return; }
-  if(S.tela==="lista"){ app.innerHTML=telaLista(); if(S.form.abaLista==="equipe") carregarUsuarios(); return; }
+  if(S.tela==="lista"){ app.innerHTML=telaLista(); if(S.form.abaLista==="equipe") carregarUsuarios(); if(ehSindico()){ S.animou=false; animar(); } return; }
   if(S.tela==="nova"){ app.innerHTML=topo(rotuloEquipe(),`<button class="icon-btn" data-act="voltar">‹ Obras</button>`)+`<div class="wrap">${formConfig(null)}</div>`; return; }
   if(S.tela==="obra"){ app.innerHTML=telaObra(); posRender(); }
 }
@@ -1956,7 +2031,7 @@ function animar(){
 const comTempo = (p, ms=20000) => Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error("tempo-esgotado")), ms))]);
 async function carregarObra(id, chave){
   /* tudo em paralelo: obra, diário, mural, fotos e chave do síndico */
-  const equipe=S.modo==="equipe";
+  const equipe=S.modo==="equipe" && !ehSindico();
   const [obra, reg, com, fot, priv] = await comTempo(Promise.all([
     DB.obra(id),
     DB.lista("registros",id).catch(e=>{ console.warn("registros",e); return []; }),
@@ -1966,7 +2041,7 @@ async function carregarObra(id, chave){
   ]));
   S.obra=obra; if(!obra) return;
   S.registros=reg; S.comunicados=com; S.fotos=fot;
-  S.chave = equipe ? (priv.chave||null) : (chave||null);
+  S.chave = equipe ? (priv.chave||null) : (chave || S.perfil?.paineis?.[id] || null);
   S.ocorrencias = S.chave && S.modo!=="moradores" ? await comTempo(DB.lista("ocorrencias",S.chave)).catch(()=>[]) : [];
   S.carregadoEm=Date.now();
 }
@@ -1993,19 +2068,31 @@ async function recarregar(avisar){
   if(avisar) toast("Atualizado");
 }
 async function carregarLista(){
+  if(ehSindico()){
+    const ids=Object.keys(S.perfil.paineis||{});
+    const obras=(await Promise.all(ids.map(id=>DB.obra(id).catch(()=>null)))).filter(Boolean);
+    const regs=await Promise.all(obras.map(o=>DB.lista("registros",o.id).catch(()=>[])));
+    obras.forEach((o,i)=>o._calc=calcular(o,regs[i]));
+    S.obras=obras; return;
+  }
   const obras=await DB.listarObras();
   const regs=await Promise.all(obras.map(o=>DB.lista("registros",o.id).catch(()=>[])));
   obras.forEach((o,i)=>o._calc=calcular(o,regs[i]));
   S.obras=obras;
 }
+const PAPEIS = {admin:"Administração", piloto:"Piloto", sindico:"Síndico"};
 async function carregarUsuarios(){
-  const us=await DB.listarUsuarios();
+  const us=await DB.listarUsuarios(); S.usuarios=us;
   const el=$("#usuarios"); if(!el) return;
   us.sort((a,b)=>(a.aprovado===b.aprovado)?0:a.aprovado?1:-1);
-  el.innerHTML = us.map(u=>`<div class="user-row">
-    <div class="nm"><b>${esc(u.nome||"")}</b><div class="small muted">${esc(u.email||"")} · ${u.papel==="admin"?"Administração":"Piloto"}</div></div>
+  el.innerHTML = us.map(u=>`<div class="user-row ${u.papel==="sindico"?"sind":""}">
+    <div class="nm"><b>${esc(u.nome||"")}</b><div class="small muted">${esc(u.email||"")}</div>
+      <span class="tag ${u.papel==="sindico"?"cronograma":u.papel==="admin"?"aviso":""}" style="margin-top:6px;display:inline-block">${PAPEIS[u.papel]||u.papel}</span>
+      ${u.papel==="sindico"&&u.aprovado?`<div class="vinc"><span class="small muted">Condomínios:</span>${S.obras.map(o=>`<button class="chip ${u.paineis?.[o.id]?"on":""}" data-vinc="${u.id}|${o.id}">${esc(o.nome)}</button>`).join("")||`<span class="small muted">cadastre uma obra primeiro</span>`}</div>`:""}
+    </div>
     ${u.id===S.user.uid?`<span class="small muted">você</span>`:
-      u.aprovado?`<button data-bloq="${u.id}">Bloquear</button>`:`<button class="ap" data-liberar="${u.id}">Liberar</button>`}
+      `<div class="u-acoes">${u.aprovado?`<button data-bloq="${u.id}">Bloquear</button>`:`<button class="ap" data-liberar="${u.id}">Liberar</button>`}
+      ${u.papel==="piloto"?`<button data-mudapapel="${u.id}|admin">Tornar sócio</button>`:u.papel==="admin"?`<button data-mudapapel="${u.id}|piloto">Tornar piloto</button>`:""}</div>`}
   </div>`).join("") || `<div class="vazio">Ninguém ainda.</div>`;
 }
 
@@ -2026,7 +2113,7 @@ async function acao(nome, el){
       case "entrar": await DB.login(val("lemail"), val("lsenha")); break;
       case "cadastrar":
         if(!val("lnome")||!val("lemail")||val("lsenha").length<6) return toast("Preencha nome, e-mail e senha (mín. 6)");
-        await DB.cadastrar(val("lnome"), val("lemail"), val("lsenha")); break;
+        await DB.cadastrar(val("lnome"), val("lemail"), val("lsenha"), S.form.papel||"piloto"); break;
       case "esqueci":
         if(!val("lemail")) return toast("Digite seu e-mail acima");
         await DB.resetSenha(val("lemail")); toast("Enviamos um link para o seu e-mail"); break;
@@ -2034,7 +2121,7 @@ async function acao(nome, el){
       case "verSenha": { const i=$("#lsenha"); i.type=i.type==="password"?"text":"password"; el.classList.toggle("on"); break; }
       case "sair": await DB.sair(); break;
       case "recarregar": location.reload(); break;
-      case "voltar": S.tela="lista"; S.obra=null; S.acao=null; S.form={abaLista:S.form.abaLista}; await carregarLista(); render(); scrollTo(0,0); break;
+      case "voltar": S.tela="lista"; S.obra=null; S.acao=null; S.form={abaLista:S.form.abaLista}; try{ await comTempo(carregarLista()); }catch(e){ console.error(e); } render(); scrollTo(0,0); break;
       case "novaObra": S.tela="nova"; S.form={}; render(); break;
       case "atualizar": await recarregar(true); break;
       case "auto3d": R3.auto=!R3.auto; el.classList.toggle("on",R3.auto); R3.ult=0; break;
@@ -2059,7 +2146,7 @@ async function acao(nome, el){
           horario:val("chor"), status:val("cstatus"), andares:Number(val("cand"))||10, largura:Number(val("clg"))||20, profundidade:Number(val("cpf"))||15,
           faces, whatsapp:val("cwhats").replace(/\D/g,"")};
         if(nome==="criarObra"){ d.cronograma=[]; const id=await DB.criarObra(d); await carregarObra(id); S.tela="obra"; S.aba="links"; toast("Obra criada"); }
-        else { await salvar(d); toast("Salvo"); }
+        else { const antes=S.obra.status; await salvar(d); toast("Salvo"); render(); if(d.status==="concluida" && antes!=="concluida") await aoConcluir(S.obra); break; }
         render(); break;
       }
 
@@ -2126,7 +2213,7 @@ async function acao(nome, el){
         const dias=[]; let d=ini; while(dias.length<n){ if(!(pula && dt(d).getDay()===0)) dias.push({data:d,face}); d=addDias(d,1); }
         await addCronograma(dias); S.form.crdata=addDias(dias[dias.length-1].data,1); toast(`${dias.length} dia${dias.length>1?"s":""} no cronograma`); render(); break;
       }
-      case "salvarPrev": await salvar({previsaoFim:val("dprev"), status:val("dstatus")}); toast("Atualizado"); render(); break;
+      case "salvarPrev": { const antes=S.obra.status, novo=val("dstatus"); await salvar({previsaoFim:val("dprev"), status:novo}); toast("Atualizado"); render(); if(novo==="concluida" && antes!=="concluida") await aoConcluir(S.obra); break; }
 
       /* comunicados impressos */
       case "tplReset": { if(S.form.tplTxt) delete S.form.tplTxt[S.tpl]; render(); break; }
@@ -2150,6 +2237,39 @@ async function acao(nome, el){
   }
 }
 
+function modalConcluir(obra, sinds){
+  return new Promise(ok=>{
+    const m=document.createElement("div"); m.className="modal sheet";
+    const outros=u=>Object.keys(u.paineis||{}).filter(id=>id!==obra.id).map(id=>S.obras.find(o=>o.id===id)?.nome||"outro condomínio");
+    m.innerHTML=`<div class="sheet-box">
+      <div class="sheet-ic">${icon("check")}</div>
+      <h3>Obra concluída</h3>
+      <p class="muted">${esc(obra.nome)} foi marcada como concluída. O que fazer com o acesso do síndico?</p>
+      ${sinds.length?`<div class="sheet-list">${sinds.map(u=>{ const ou=outros(u);
+        return `<div class="sheet-u"><b>${esc(u.nome||u.email)}</b><span>${ou.length?`Também acompanha: ${esc(ou.join(", "))}. Continua com acesso a ${ou.length>1?"eles":"ele"}.`:"Só acompanha este condomínio. O portal dele ficará vazio, mas a conta continua ativa para obras futuras."}</span></div>`; }).join("")}</div>`
+        :`<div class="sheet-list"><div class="sheet-u"><span>Nenhum síndico com conta vinculado a esta obra.</span></div></div>`}
+      <label class="sheet-chk"><input type="checkbox" id="mLink" checked> Desativar também o link exclusivo do síndico desta obra</label>
+      <button class="btn" data-r="enc">Encerrar acessos</button>
+      <button class="btn sec" data-r="man">Manter acesso</button>
+      <p class="small muted" style="margin-top:10px;text-align:center">A página dos moradores (QR Code) continua no ar mostrando a obra concluída.</p>
+    </div>`;
+    document.body.appendChild(m);
+    m.querySelector("[data-r=enc]").onclick=ev=>{ ev.stopPropagation(); const lk=m.querySelector("#mLink").checked; m.remove(); ok({encerrar:true, link:lk}); };
+    m.querySelector("[data-r=man]").onclick=ev=>{ ev.stopPropagation(); m.remove(); ok({encerrar:false}); };
+  });
+}
+async function aoConcluir(obra){
+  if(S.perfil?.papel!=="admin") return;
+  let us=[]; try{ us=await DB.listarUsuarios(); }catch(e){ console.error(e); }
+  const sinds=us.filter(u=>u.papel==="sindico" && u.paineis?.[obra.id]);
+  const r=await modalConcluir(obra, sinds);
+  if(!r.encerrar){ toast("Acesso mantido"); return; }
+  try{
+    for(const u of sinds){ const pai={...u.paineis}; delete pai[obra.id]; await DB.atualizarUsuario(u.id,{paineis:pai}); }
+    if(r.link && S.chave) await DB.delPainel(S.chave);
+    toast(sinds.length?`Acesso encerrado para ${sinds.length} síndico${sinds.length>1?"s":""}`:"Acessos encerrados");
+  }catch(e){ console.error(e); toast("Não foi possível encerrar todos os acessos"); }
+}
 function abrirFoto({src, titulo, sub, texto, onDel}){
   const m=document.createElement("div"); m.className="modal";
   m.innerHTML=`<button class="icon-btn x">Fechar</button><img src="${esc(src)}" alt="">
@@ -2162,10 +2282,23 @@ function abrirFoto({src, titulo, sub, texto, onDel}){
 }
 
 document.addEventListener("click", async e=>{
-  const t=e.target.closest("[data-fsel],[data-gb],[data-cv],[data-act],[data-aba],[data-abal],[data-abrir],[data-seg] button,[data-filtro],[data-oc],[data-foto],[data-tpl],[data-delreg],[data-delcom],[data-delcrono],[data-liberar],[data-bloq],[data-copiar],.modal");
+  const t=e.target.closest("[data-mudapapel],[data-papel],[data-vinc],[data-fsel],[data-gb],[data-cv],[data-act],[data-aba],[data-abal],[data-abrir],[data-seg] button,[data-filtro],[data-oc],[data-foto],[data-tpl],[data-delreg],[data-delcom],[data-delcrono],[data-liberar],[data-bloq],[data-copiar],.modal");
   if(!t) return;
   const d=t.dataset;
   if(t.classList.contains("modal")){ if(e.target.closest(".x")||e.target===t) t.remove(); return; }
+  if(d.mudapapel){ const [uid,pp]=d.mudapapel.split("|"); if(!confirm(pp==="admin"?"Dar acesso de administração (sócio) a esta pessoa?":"Mudar esta pessoa para piloto?")) return;
+    try{ await DB.atualizarUsuario(uid,{papel:pp}); toast("Papel atualizado"); carregarUsuarios(); }catch(err){ toast("Não foi possível salvar"); } return; }
+  if(d.papel){ S.form.papel=d.papel; document.querySelectorAll("[data-papel]").forEach(b=>b.classList.toggle("on",b===t)); return; }
+  if(d.vinc){
+    const [uid,oid]=d.vinc.split("|"); const u=(S.usuarios||[]).find(x=>x.id===uid); if(!u) return;
+    const pai={...(u.paineis||{})};
+    try{
+      if(pai[oid]) delete pai[oid];
+      else { const ch=(await DB.privado(oid)).chave; if(!ch) return toast("Obra sem chave do síndico"); pai[oid]=ch; }
+      await DB.atualizarUsuario(uid,{paineis:pai}); toast(pai[oid]?"Condomínio vinculado":"Vínculo removido"); carregarUsuarios();
+    }catch(err){ console.error(err); toast("Não foi possível salvar"); }
+    return;
+  }
   if(d.fsel){ selecionarFace(d.fsel); return; }
   if(d.gb){ document.querySelectorAll(".gb").forEach(b=>b.classList.toggle("on",b===t)); $("#gLbl").innerHTML=`${fmtCurta(d.gb)} · <b>${fmtNum(d.v)} m²</b>`; return; }
   if(d.cv){ const [dd,v]=d.cv.split("|"); const tot=calcular(S.obra,S.registros).areaTot; $("#cLbl").innerHTML=`${fmtCurta(dd)} · <b>${fmtNum(v)} m²</b> acumulados (${Math.round(v/tot*100)}%)`; return; }
