@@ -1,6 +1,6 @@
 /* Vectro Obras: permite instalar o app e abrir mesmo com internet ruim.
    Só guarda os arquivos do próprio app; dados do Firebase sempre vêm ao vivo. */
-const CACHE = "vectro-v3";
+const CACHE = "vectro-v6";
 const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
