@@ -1182,7 +1182,19 @@ document.addEventListener("visibilitychange",()=>{
    ========================================================= */
 (async function iniciar(){
   try{ DB = DEMO ? criarDemo() : await criarFirebase(); }
-  catch(e){ console.error(e); $("#app").innerHTML=`<div class="load">Sem conexão. Verifique a internet e abra de novo.</div>`; return; }
+  catch(e){
+    console.error(e);
+    const demoURL = baseURL() + "?" + new URLSearchParams([...params, ["demo","1"]]).toString();
+    $("#app").innerHTML = topo() + `<div class="wrap center-screen" style="text-align:center">
+      <div class="spin" style="animation:none;width:56px;height:58px;opacity:.9"></div>
+      <h2 style="margin-top:8px">Não foi possível conectar</h2>
+      <p class="muted" style="margin-top:8px">O servidor da Vectro não respondeu. Confira a internet e tente de novo.
+      Se você abriu o arquivo numa pré-visualização, publique no GitHub Pages para ele funcionar.</p>
+      <button class="btn" onclick="location.reload()">Tentar de novo</button>
+      <a class="btn sec" style="text-decoration:none" href="${demoURL}">Ver demonstração</a>
+    </div>`;
+    return;
+  }
 
   S.carregadoEm=Date.now();
   if(S.modo==="moradores"){ await carregarObra(params.get("c")); return render(); }
