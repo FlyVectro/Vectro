@@ -61,6 +61,7 @@ a{color:var(--amarelo)}
 .aviso .quando{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .aviso .af{font-size:22px;font-weight:700;margin:2px 0 10px}
 .aviso ul{list-style:none;display:grid;gap:7px}
+.aviso .av-and{display:inline-block;margin:-4px 0 12px;background:var(--preto);color:var(--amarelo);font-weight:700;font-size:14px;padding:5px 11px;border-radius:8px}
 .aviso li{display:flex;gap:9px;align-items:flex-start;font-weight:500}
 .aviso li::before{content:"";flex:0 0 18px;height:18px;border-radius:5px;background:var(--preto);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z'/%3E%3C/svg%3E") center/contain no-repeat;margin-top:1px}
 .aviso .txt{margin-top:10px;font-size:14px;border-top:1px solid rgba(29,29,22,.2);padding-top:10px}
@@ -422,6 +423,8 @@ textarea.in{min-height:80px;resize:vertical}
 .ac{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;padding:12px 6px;border-radius:16px;background:var(--preto2);border:1px solid var(--linha);cursor:pointer;font-size:12px;font-weight:600;text-align:center;transition:transform .12s,border-color .2s}
 .ac:active{transform:scale(.96)}
 .ac .ic{width:24px;height:24px;color:var(--amarelo)}
+.ac.largo{grid-column:span 3;flex-direction:row;min-height:58px;font-size:14px;background:linear-gradient(120deg,rgba(255,227,17,.12),var(--preto2));border-color:rgba(255,227,17,.35)}
+.av-campos{margin-top:4px;padding:2px 0 4px}
 .voltar{display:inline-flex;align-items:center;gap:6px;margin-top:16px;background:none;border:0;color:var(--bege);font-size:14px;cursor:pointer;padding:4px 0}
 .form-h{font-size:24px;font-weight:700;margin-top:6px}
 .form-s{font-size:13px;color:var(--bege);margin-top:4px}
@@ -467,6 +470,7 @@ textarea.in{min-height:80px;resize:vertical}
 .folha .f-big span{font-size:10pt;letter-spacing:.16em;text-transform:uppercase;color:#FFE311}
 .folha .f-big b{display:block;font-size:34pt;line-height:1.05;margin-top:2mm}
 .folha .f-big div{font-size:13pt;color:#C9C4BA;margin-top:2mm}
+.folha .f-big .f-and{display:inline-block;margin-top:4mm;background:#FFE311;color:#1D1D16;font-size:20pt;font-weight:700;padding:2mm 6mm;border-radius:2.5mm}
 .folha .f-qr{margin-top:auto;display:flex;gap:6mm;align-items:center;background:#fff;border-radius:4mm;padding:5mm;border:.6mm solid #84A3B3}
 .folha .f-qr img{width:38mm;height:38mm;flex:0 0 38mm}
 .folha .f-qr h3{font-size:15pt;line-height:1.15}
@@ -476,6 +480,50 @@ textarea.in{min-height:80px;resize:vertical}
 .folha .f-foot img{height:7mm}
 .folha .f-deco{position:absolute;right:-40mm;top:40mm;width:110mm;height:113mm;opacity:.07;background:#1D1D16;-webkit-mask:var(--img-SYM) center/contain no-repeat;mask:var(--img-SYM) center/contain no-repeat}
 
+
+/* ===== aviso do elevador (high-tech) ===== */
+.folha.fa{padding:0;background:#F1EDE4}
+.fa-hero{position:relative;overflow:hidden;background:#1D1D16;color:#F1EDE4;padding:12mm 14mm 11mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fa-glow{position:absolute;inset:0;background:radial-gradient(70% 90% at 85% 10%,rgba(132,163,179,.35),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,227,17,.12),transparent 70%)}
+.fa-hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(241,237,228,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(241,237,228,.05) 1px,transparent 1px);background-size:8mm 8mm;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.fa-sym{position:absolute;right:-26mm;top:-22mm;width:92mm;height:92mm;opacity:.9}
+.fa-sym svg{width:100%;height:100%}
+.fa-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center}
+.fa-top img{height:9mm}
+.fa-pill{background:#FFE311;color:#1D1D16;font-size:9pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:2mm 4mm;border-radius:99px;margin-right:30mm}
+.fa-predio{position:relative;z-index:1;margin-top:9mm;font-size:10pt;letter-spacing:.18em;text-transform:uppercase;color:#B3AC9E}
+.fa-main{position:relative;z-index:1;display:flex;gap:8mm;align-items:flex-end;margin-top:3mm}
+.fa-txt{flex:1;min-width:0}
+.fa-data{display:inline-block;font-size:11pt;font-weight:600;color:#1D1D16;background:#84A3B3;padding:1.5mm 3.5mm;border-radius:1.5mm}
+.fa-k{margin-top:5mm;font-size:16pt;color:#C9C4BA}
+.fa-face{font-size:44pt;line-height:.98;font-weight:700;color:#FFE311;letter-spacing:-.02em}
+.fa-chips{display:flex;flex-wrap:wrap;align-items:center;gap:2.5mm;margin-top:5mm}
+.fa-chips .fa-lbl{font-size:9pt;letter-spacing:.16em;text-transform:uppercase;color:#B3AC9E;margin-right:1mm}
+.fa-chips b{display:inline-grid;place-items:center;min-width:13mm;height:13mm;padding:0 3mm;border-radius:3mm;background:#F1EDE4;color:#1D1D16;font-size:17pt}
+.fa-chips b.txt{min-width:0;font-size:14pt}
+.fa-hora{display:flex;align-items:center;gap:2mm;margin-top:4mm;font-size:12pt;color:#F1EDE4}
+.fa-hora svg{width:5mm;height:5mm;fill:none;stroke:#FFE311;stroke-width:2;stroke-linecap:round}
+.fa-mapa{flex:0 0 52mm;text-align:center}
+.fa-mapa svg{width:52mm;height:52mm;display:block}
+.fa-mapa span{display:block;margin-top:1.5mm;font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:#B3AC9E}
+.fa-body{padding:10mm 14mm 0}
+.fa-body h2{font-size:20pt;letter-spacing:-.01em}
+.fa-body p{font-size:12pt;line-height:1.5;color:#3a382f;margin-top:2.5mm;white-space:pre-line}
+.fa-itens{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm;margin-top:8mm}
+.fa-it{min-height:36mm}
+.fa-it{position:relative;border:.5mm solid #1D1D16;border-radius:3.5mm;padding:5mm 4mm 4.5mm;background:#fff}
+.fa-it .fa-n{position:absolute;top:3.5mm;right:4mm;font-size:9pt;font-weight:700;color:#B3AC9E}
+.fa-it svg{width:10mm;height:10mm;fill:none;stroke:#1D1D16;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:#FFE311;border-radius:2.5mm;padding:1.5mm}
+.fa-it b{display:block;margin-top:3mm;font-size:11.5pt;line-height:1.25}
+.fa-qr{margin:auto 14mm 0;display:flex;gap:7mm;align-items:center;background:#1D1D16;color:#F1EDE4;border-radius:5mm;padding:5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fa-qr-img{flex:0 0 40mm;height:40mm;background:#fff;border-radius:3mm;padding:2.5mm;border:1mm solid #FFE311}
+.fa-qr-img img{width:100%;height:100%;display:block}
+.fa-noqr{height:100%;display:grid;place-items:center;color:#777;font-size:8pt}
+.fa-qr-t span{font-size:9pt;letter-spacing:.16em;text-transform:uppercase;color:#FFE311;font-weight:700}
+.fa-qr-t h3{font-size:17pt;margin-top:1mm}
+.fa-qr-t p{font-size:10pt;color:#C9C4BA;margin-top:1.5mm;line-height:1.4}
+.fa-qr-t .u{font-size:8pt;color:#84A3B3;margin-top:2mm;word-break:break-all}
+.fa-foot{display:flex;justify-content:space-between;padding:4mm 14mm 9mm;font-size:8.5pt;color:#5d5a50}
 /* impressão */
 #print{display:none}
 @media print{
@@ -1092,6 +1140,7 @@ function blocoAviso(o){
   return `<div class="aviso rv">
     <div class="quando">Aviso aos moradores · ${esc(quando(a.data))}</div>
     <div class="af">Limpeza na ${esc(FACE[a.face]?.nome||"fachada")}</div>
+    ${a.andares?`<div class="av-and">${esc(textoAndares(a.andares))}</div>`:""}
     ${(a.itens||[]).length?`<ul>${a.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}
     ${a.texto?`<div class="txt">${esc(a.texto)}</div>`:""}
   </div>`;
@@ -1407,6 +1456,7 @@ function telaOperacao(){
       <button class="ac" data-act="abrirAcao" data-a="aviso">${icon("sino")}Aviso do dia</button>
       <button class="ac" data-act="abrirAcao" data-a="crono">${icon("cal")}Cronograma</button>
       <button class="ac" data-act="abrirAcao" data-a="manual">${icon("clip")}Registro manual</button>
+      <button class="ac largo" data-act="abrirAcao" data-a="imprimir" data-t="aviso">${icon("impressora")}Imprimir aviso do elevador</button>
     </div>`
     +secao("Diário de obra")+`<div class="card">${blocoDiario({equipe:true,limite:15})}</div>`
     +secao("Comunicados publicados")+`<div class="card">${blocoMural(S.comunicados,{equipe:true,limite:10})}</div>`
@@ -1463,12 +1513,14 @@ function telaAcao(){
     ${ativo?`<div class="pill on"><span class="dot"></span>Publicado: ${esc(quando(av.data))} · ${esc(FACE[av.face]?.nome||"")}</div>`:""}
     <label class="f"><span>Dia</span><input class="in" type="date" id="adata" value="${ativo?av.data:addDias(hojeISO(),1)}"></label>
     <label class="f"><span>Fachada</span></label>${segFaces(f.aface||av.face||faceDef,"aface")}
+    <label class="f"><span>Andares (opcional)</span><input class="in" id="aandares" value="${esc(ativo?av.andares||"":"")}" placeholder="Ex.: 3, 4 e 5  ·  ou: todos os andares"></label>
     <label class="f"><span>Orientações</span></label>
     <div class="checks">${ITENS_AVISO.map((t,i)=>`<label><input type="checkbox" data-item="${i}" ${itens.includes(t)?"checked":""}>${t}</label>`).join("")}</div>
     <label class="f"><span>Mensagem (opcional)</span><textarea class="in" id="atexto" placeholder="Ex.: trabalho das 8h às 17h">${esc(av.texto||"")}</textarea></label>
-    <button class="btn" data-act="publicarAviso">Publicar aviso</button>
+    <div class="btns2"><button class="btn sec" data-act="publicarAviso">Publicar</button><button class="btn" data-act="publicarAviso" data-print="1">${icon("impressora")}Publicar e imprimir</button></div>
     ${ativo?`<button class="btn perigo" data-act="removerAviso">Remover aviso</button>`:""}</div>`;
   }
+  if(a==="imprimir") return cab("Imprimir para o elevador","Para quem não usa o QR Code. Escolha a fachada e os andares do dia.")+blocoTemplates();
   if(a==="crono") return cab("Cronograma","Os moradores veem os próximos dias e qual fachada será limpa.")+`<div class="card">
     <div class="row2"><label class="f" style="margin-top:0"><span>Data</span><input class="in" type="date" id="crdata" value="${S.form.crdata||hojeISO()}"></label>
     <label class="f" style="margin-top:0"><span>Repetir por</span><select class="in" id="crdias">${[1,2,3,4,5,6,7,10,14].map(n=>`<option value="${n}">${n} dia${n>1?"s":""}</option>`).join("")}</select></label></div>
@@ -1523,6 +1575,18 @@ function formConfig(o){
 const TEMPLATES = {
   inicio:{nome:"Início dos serviços"}, semana:{nome:"Cronograma da semana"}, aviso:{nome:"Aviso de fachada"}, conclusao:{nome:"Conclusão"}, cartaz:{nome:"Cartaz QR"}
 };
+const capital = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : s;
+const textoAndares = t => { t=(t||"").trim(); if(!t) return ""; return /^\d/.test(t) ? `Andares ${t}` : capital(t); };
+function dadosAviso(){
+  const o=S.obra, f=S.form, a=o.aviso && o.aviso.data>=hojeISO() ? o.aviso : null, prox=cronoDe(o).find(x=>x.data>=hojeISO());
+  return {
+    data: f.avData || a?.data || prox?.data || addDias(hojeISO(),1),
+    face: f.avFace || a?.face || prox?.face || faceAtual(o) || "norte",
+    andares: f.avAndares ?? (a?.andares || ""),
+    horario: f.avHorario ?? (o.horario || ""),
+    itens: a?.itens?.length ? a.itens : ITENS_AVISO.slice(0,3)
+  };
+}
 function textoPadrao(tpl){
   const o=S.obra, calc=calcular(o,S.registros);
   const prox=cronoDe(o).find(x=>x.data>=hojeISO());
@@ -1531,7 +1595,9 @@ function textoPadrao(tpl){
   return {
     inicio:{t:"Limpeza da fachada com drone", m:`Prezados moradores,\n\nA partir de ${o.inicio?fmtLonga(o.inicio):"[data]"}, a Vectro realizará a limpeza da fachada do ${o.nome} com drone, sem andaimes nem balancins. Os trabalhos acontecem ${o.horario||"em horário comercial"}${o.previsaoFim?`, com previsão de término em ${fmtLonga(o.previsaoFim)}`:""}.\n\nCada lado do prédio é limpo em dias diferentes. Pelo QR Code abaixo você vê, ao vivo, qual fachada está sendo limpa e quando será a sua.`},
     semana:{t:"Cronograma da semana", m:"Confira em quais dias cada fachada será limpa. Em caso de chuva ou vento forte, as datas podem mudar: a atualização aparece na hora pelo QR Code."},
-    aviso:{t:face?`${dia?quando(dia):""}: limpeza da ${FACE[face].nome}`.replace(/^: /,""):"Limpeza da fachada", m:`Pedimos aos moradores ${face?`com janelas voltadas para a ${FACE[face].nome}`:"do lado indicado"} que sigam as orientações abaixo durante o horário de trabalho${o.horario?` (${o.horario})`:""}.`},
+    aviso:(()=>{ const d=dadosAviso(), an=textoAndares(d.andares);
+      return {t:"Pedimos a sua colaboração",
+        m:`Pedimos aos moradores com janelas voltadas para a ${FACE[d.face].nome}${an?` (${an.toLowerCase()})`:""} que sigam as orientações abaixo durante o horário de trabalho${d.horario?` (${d.horario})`:""}.`}; })(),
     conclusao:{t:"Fachada limpa! Obrigado", m:`Concluímos a limpeza da fachada do ${o.nome}: ${fmtNum(calc.feitoTot)} m² limpos em ${calc.dias} dias de operação com drone.\n\nAgradecemos a colaboração de todos os moradores durante os trabalhos. As fotos de antes e depois estão disponíveis pelo QR Code.`},
     cartaz:{t:"Acompanhe a obra do seu prédio", m:"Veja os avisos do dia, qual fachada está sendo limpa e quanto falta para terminar."}
   }[tpl];
@@ -1545,7 +1611,75 @@ function gerarQR(url){
   const src = cv ? cv.toDataURL("image/png") : im?.src;
   tmp.remove(); return src||null;
 }
+
+function simboloSVG(destaque){
+  const cx=60, cy=60, R=46, span=40;
+  const P=a=>{ const r=a*Math.PI/180; return `${(cx+R*Math.cos(r)).toFixed(2)} ${(cy+R*Math.sin(r)).toFixed(2)}`; };
+  return `<svg viewBox="0 0 120 120">${[0,1,2,3,4,5].map(i=>{ const c=-90+i*60;
+    return `<path d="M ${P(c-span/2)} A ${R} ${R} 0 0 1 ${P(c+span/2)}" fill="none" stroke-linecap="round" stroke-width="15" stroke="${i===destaque?"#FFE311":"rgba(132,163,179,.55)"}"/>`; }).join("")}</svg>`;
+}
+function mapaFace(face){
+  const lado={norte:"M38 30h64",sul:"M38 110h64",leste:"M110 38v64",oeste:"M30 38v64"}[face];
+  const dr={norte:[70,14],sul:[70,126],leste:[126,70],oeste:[14,70]}[face];
+  return `<svg viewBox="0 0 140 140">
+    <circle cx="70" cy="70" r="66" fill="none" stroke="rgba(241,237,228,.12)" stroke-dasharray="2 4"/>
+    <rect x="34" y="34" width="72" height="72" rx="4" fill="#2b2b22" stroke="rgba(241,237,228,.25)"/>
+    ${[0,1,2].map(i=>[0,1,2].map(j=>`<rect x="${44+i*20}" y="${44+j*20}" width="12" height="12" rx="2" fill="rgba(132,163,179,.25)"/>`).join("")).join("")}
+    <path d="${lado}" stroke="#FFE311" stroke-width="7" stroke-linecap="round"/>
+    <g transform="translate(${dr[0]},${dr[1]})"><circle r="9" fill="#FFE311"/><path d="M-5-5l10 10M5-5l-10 10" stroke="#1D1D16" stroke-width="2"/><circle r="3" fill="#1D1D16"/></g>
+    <text x="70" y="27" text-anchor="middle" font-size="9" font-weight="700" fill="${face==="norte"?"#1D1D16":"#B3AC9E"}" dy="-0">${face==="norte"?"":"N"}</text>
+    <text x="70" y="124" text-anchor="middle" font-size="9" font-weight="700" fill="#B3AC9E">${face==="sul"?"":"S"}</text>
+    <text x="122" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#B3AC9E">${face==="leste"?"":"L"}</text>
+    <text x="18" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#B3AC9E">${face==="oeste"?"":"O"}</text>
+  </svg>`;
+}
+const ICON_AVISO = {
+  janela:'<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/>',
+  roupa:'<path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 2-2 3-4 3s-3.5-1-4-3z"/>',
+  carro:'<path d="M3 13l2-5a2 2 0 0 1 2-1.3h10A2 2 0 0 1 19 8l2 5v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r="1.3"/><circle cx="16.5" cy="13.5" r="1.3"/>',
+  pessoa:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11h8M12 15l-3 6M12 15l3 6"/>'
+};
+function iconeItem(t){ t=t.toLowerCase(); return t.includes("janela")?"janela":t.includes("roupa")||t.includes("sacada")?"roupa":t.includes("veículo")||t.includes("estacion")?"carro":"pessoa"; }
+function chipsAndares(t){
+  t=(t||"").trim(); if(!t) return "";
+  const nums=t.match(/\d+/g);
+  if(nums && /^\d/.test(t)) return `<div class="fa-chips"><span class="fa-lbl">Andares</span>${nums.map(n=>`<b>${n}º</b>`).join("")}</div>`;
+  return `<div class="fa-chips"><b class="txt">${esc(capital(t))}</b></div>`;
+}
+function folhaAviso(titulo, msg, qr){
+  const o=S.obra, d=dadosAviso(), url=`${baseURL()}?c=${o.id}`.replace(/^https?:\/\//,"");
+  const destaque=-1;
+  return `<div class="folha fa">
+    <div class="fa-hero">
+      <div class="fa-glow"></div>
+      <div class="fa-sym">${simboloSVG(destaque)}</div>
+      <div class="fa-top"><img src="${IMG.WM_BEGE}" alt="Vectro"><span class="fa-pill">● Aviso aos moradores</span></div>
+      <div class="fa-predio">${esc(o.nome)}</div>
+      <div class="fa-main">
+        <div class="fa-txt">
+          <div class="fa-data">${esc(capital(SEM_L[dt(d.data).getDay()]))} · ${esc(fmtLonga(d.data))}</div>
+          <div class="fa-k">Limpeza da</div>
+          <div class="fa-face">${esc(FACE[d.face].nome)}</div>
+          ${chipsAndares(d.andares)}
+          ${d.horario?`<div class="fa-hora"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(d.horario)}</div>`:""}
+        </div>
+        <div class="fa-mapa">${mapaFace(d.face)}<span>Vista de cima · lado em limpeza</span></div>
+      </div>
+    </div>
+    <div class="fa-body">
+      <h2>${esc(titulo)}</h2>
+      <p>${esc(msg)}</p>
+      <div class="fa-itens">${d.itens.map((t,i)=>`<div class="fa-it"><div class="fa-n">${String(i+1).padStart(2,"0")}</div><svg viewBox="0 0 24 24">${ICON_AVISO[iconeItem(t)]}</svg><b>${esc(t)}</b></div>`).join("")}</div>
+    </div>
+    <div class="fa-qr">
+      <div class="fa-qr-img">${qr?`<img src="${qr}" alt="QR Code">`:`<div class="fa-noqr">QR indisponível</div>`}</div>
+      <div class="fa-qr-t"><span>Acompanhe ao vivo</span><h3>Aponte a câmera do celular</h3><p>Veja quando o drone está operando, o cronograma de cada fachada e as fotos de antes e depois.</p><div class="u">${esc(url)}</div></div>
+    </div>
+    <div class="fa-foot"><span>Vectro · Limpeza de fachada com drone${o.whatsapp?` · WhatsApp ${esc(o.whatsapp)}`:""}</span><span>Obrigado pela compreensão</span></div>
+  </div>`;
+}
 function folhaHTML(tpl, titulo, msg, qr){
+  if(tpl==="aviso") return folhaAviso(titulo, msg, qr);
   const o=S.obra, calc=calcular(o,S.registros), url=`${baseURL()}?c=${o.id}`;
   const urlCurta=url.replace(/^https?:\/\//,"");
   const qrImg = qr?`<img src="${qr}" alt="QR Code">`:`<div style="width:38mm;height:38mm;display:grid;place-items:center;border:1px dashed #999;font-size:9pt;color:#777;text-align:center">QR indisponível sem internet</div>`;
@@ -1567,10 +1701,10 @@ function folhaHTML(tpl, titulo, msg, qr){
     <div class="f-ori"><h3>Orientações</h3><ul>${ITENS_AVISO.slice(0,3).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`;
   }
   if(tpl==="aviso"){
-    const a=o.aviso?.data>=hojeISO()?o.aviso:null, prox=cronoDe(o).find(x=>x.data>=hojeISO());
-    const face=a?.face||prox?.face, dia=a?.data||prox?.data;
-    meio=`<div class="f-big"><span>${dia?`${SEM_L[dt(dia).getDay()]}, ${fmtLonga(dia)}`:"Data a definir"}</span><b>${face?esc(FACE[face].nome):"Fachada"}</b><div>${esc(o.horario||"")}</div></div>
-    <div class="f-ori" style="font-size:14pt"><h3>Por favor</h3><ul style="font-size:14pt">${(a?.itens?.length?a.itens:ITENS_AVISO.slice(0,3)).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`;
+    const d=dadosAviso(), an=textoAndares(d.andares);
+    meio=`<div class="f-big"><span>${esc(SEM_L[dt(d.data).getDay()])}, ${esc(fmtLonga(d.data))}</span><b>${esc(FACE[d.face].nome)}</b>
+      ${an?`<div class="f-and">${esc(an)}</div>`:""}${d.horario?`<div>${esc(d.horario)}</div>`:""}</div>
+    <div class="f-ori" style="font-size:14pt"><h3>Por favor</h3><ul style="font-size:14pt">${d.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`;
   }
   if(tpl==="conclusao") meio=`<div class="f-info"><div><span>Área limpa</span><b>${fmtNum(calc.feitoTot)} m²</b></div><div><span>Dias de operação</span><b>${calc.dias}</b></div><div><span>Fachadas</span><b>${calc.faces.length}</b></div></div>`;
   return `<div class="folha"><div class="f-deco"></div>
@@ -1582,17 +1716,37 @@ function folhaHTML(tpl, titulo, msg, qr){
     <div class="f-qr" style="margin-top:auto">${qrImg}<div><h3>Acompanhe ao vivo pelo celular</h3><p>Aponte a câmera para o código: avisos do dia, cronograma, andamento da obra e fotos.</p><div class="u">${esc(urlCurta)}</div></div></div>
     <div class="f-foot"><span>Vectro · Limpeza de fachada com drone${o.whatsapp?` · WhatsApp ${esc(o.whatsapp)}`:""}</span><img src="${IMG.SYM_MULTI}" alt=""></div></div>`;
 }
-function telaLinks(){
-  const lm=`${baseURL()}?c=${S.obra.id}`, ls=`${baseURL()}?s=${S.chave}`, le=`${baseURL()}?equipe=1`;
-  const tpl=S.tpl, txt=S.form.tplTxt?.[tpl] || textoPadrao(tpl);
+function blocoTemplates(){
+  const tpl=S.tpl, padrao=textoPadrao(tpl), txt=S.form.tplTxt?.[tpl] || padrao;
+  S._autoT=padrao.t; S._autoM=padrao.m;
+  const d=tpl==="aviso"?dadosAviso():null;
   return `<div class="card"><h3>Comunicados para o elevador</h3>
-    <p class="small muted">Escolha o modelo, ajuste o texto e imprima ou salve em PDF (A4).</p>
+    <p class="small muted">Escolha o modelo, ajuste e imprima ou salve em PDF (A4). Cada folha leva o QR Code da obra.</p>
     <div class="tpl-seg" style="margin-top:12px">${Object.entries(TEMPLATES).map(([k,v])=>`<button class="${tpl===k?"on":""}" data-tpl="${k}">${v.nome}</button>`).join("")}</div>
+    ${d?`<div class="av-campos">
+      <div class="row2"><label class="f"><span>Dia</span><input class="in" type="date" id="avData" value="${d.data}"></label>
+      <label class="f"><span>Horário</span><input class="in" id="avHorario" value="${esc(d.horario)}" placeholder="das 8h às 17h"></label></div>
+      <label class="f"><span>Fachada</span></label>${segFaces(d.face,"avFace")}
+      <label class="f"><span>Andares</span><input class="in" id="avAndares" value="${esc(d.andares)}" placeholder="Ex.: 3, 4 e 5  ·  ou: todos os andares"></label>
+    </div>`:""}
     <label class="f"><span>Título</span><input class="in" id="tplT" value="${esc(txt.t)}"></label>
-    <label class="f"><span>Texto</span><textarea class="in" id="tplM" style="min-height:130px">${esc(txt.m)}</textarea></label>
+    <label class="f"><span>Texto</span><textarea class="in" id="tplM" style="min-height:120px">${esc(txt.m)}</textarea></label>
     <div class="prev-wrap"><div class="prev-box" id="prevBox" style="--esc:.4"></div></div>
     <div class="btns2"><button class="btn sec" data-act="tplReset">Texto original</button><button class="btn" data-act="imprimirTpl">${icon("impressora")}Imprimir / PDF</button></div>
-  </div>
+  </div>`;
+}
+function atualizarCamposAviso(){
+  if(!$("#avData")) return;
+  S.form.avData=val("avData"); S.form.avHorario=val("avHorario"); S.form.avAndares=val("avAndares");
+  const p=textoPadrao("aviso");
+  if(val("tplT")===S._autoT) $("#tplT").value=p.t;
+  if(val("tplM")===S._autoM) $("#tplM").value=p.m;
+  S._autoT=p.t; S._autoM=p.m;
+  atualizarPreview();
+}
+function telaLinks(){
+  const lm=`${baseURL()}?c=${S.obra.id}`, ls=`${baseURL()}?s=${S.chave}`, le=`${baseURL()}?equipe=1`;
+  return blocoTemplates()+`
   <div class="card"><h3>Link dos moradores · QR do elevador</h3>
     <p class="small muted">Status ao vivo, avisos, cronograma, mural e fotos. Não mostra as ocorrências.</p>
     <div class="link-box">${esc(lm)}</div>
@@ -1652,7 +1806,7 @@ function tickRelogios(){
 function posRender(){
   ligar3D(); ligarComparador(); animar(); tickRelogios();
   clearInterval(relogio); relogio=setInterval(tickRelogios,20000);
-  if(S.aba==="links" && S.tela==="obra" && !S.acao) setTimeout(atualizarPreview,30);
+  if(S.tela==="obra" && (S.acao==="imprimir" || (S.aba==="links" && !S.acao))) setTimeout(atualizarPreview,30);
 }
 function render(){
   const app=$("#app");
@@ -1806,7 +1960,7 @@ async function acao(nome, el){
         await salvar({jornada:null, faceAtual:j.face});
         S.acao=null; S.form={}; toast("Jornada encerrada e registrada"); render(); scrollTo(0,0); break;
       }
-      case "abrirAcao": S.acao=el.dataset.a; S.form={...(S.form.abaLista?{abaLista:S.form.abaLista}:{})}; S.fotoTmp=null; render(); scrollTo(0,0); break;
+      case "abrirAcao": S.acao=el.dataset.a; if(el.dataset.t) S.tpl=el.dataset.t; S.form={...(S.form.abaLista?{abaLista:S.form.abaLista}:{})}; S.fotoTmp=null; render(); scrollTo(0,0); break;
       case "fecharAcao": S.acao=null; S.form={}; S.fotoTmp=null; render(); break;
       case "salvarManual": {
         const m2=Number(val("dm2")); if(!(m2>0)) return toast("Informe os m² limpos");
@@ -1838,7 +1992,8 @@ async function acao(nome, el){
       case "publicarAviso": {
         const itens=[...document.querySelectorAll("[data-item]")].filter(c=>c.checked).map(c=>ITENS_AVISO[+c.dataset.item]);
         const face=S.form.aface||S.obra.aviso?.face||faceAtual(S.obra)||"norte";
-        await salvar({aviso:{data:val("adata")||hojeISO(), face, itens, texto:val("atexto")}});
+        await salvar({aviso:{data:val("adata")||hojeISO(), face, andares:val("aandares"), itens, texto:val("atexto")}});
+        if(el.dataset.print){ S.acao="imprimir"; S.tpl="aviso"; S.form={}; toast("Aviso publicado · pronto para imprimir"); render(); scrollTo(0,0); break; }
         S.acao=null; S.form={}; toast("Aviso publicado"); render(); break;
       }
       case "removerAviso": await salvar({aviso:null}); S.acao=null; toast("Aviso removido"); render(); break;
@@ -1894,9 +2049,9 @@ document.addEventListener("click", async e=>{
   if(d.act) return acao(d.act,t);
   if(d.aba){ S.aba=d.aba; S.form={}; S.fotoTmp=null; S.acao=null; S.animou=false; render(); scrollTo(0,0); return; }
   if(d.abal){ S.form.abaLista=d.abal; render(); return; }
-  if(d.tpl){ S.form.tplTxt={...(S.form.tplTxt||{}), [S.tpl]:{t:val("tplT"),m:val("tplM")}}; S.tpl=d.tpl; render(); return; }
+  if(d.tpl){ if(val("tplT")!==S._autoT||val("tplM")!==S._autoM) S.form.tplTxt={...(S.form.tplTxt||{}), [S.tpl]:{t:val("tplT"),m:val("tplM")}}; if($("#avData")) atualizarCamposAviso(); S.tpl=d.tpl; render(); return; }
   if(d.abrir){ $("#app").innerHTML=`<div class="load"><div><div class="spin"></div>Abrindo obra…</div></div>`; await carregarObra(d.abrir); S.tela="obra"; S.aba="op"; S.acao=null; S.form={}; S.animou=false; S.faceSel=null; render(); scrollTo(0,0); return; }
-  if(t.parentElement?.dataset?.seg){ const k=t.parentElement.dataset.seg; S.form[k]=t.dataset.v; t.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t)); return; }
+  if(t.parentElement?.dataset?.seg){ const k=t.parentElement.dataset.seg; S.form[k]=t.dataset.v; t.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t)); if(k==="avFace") atualizarCamposAviso(); return; }
   if(d.filtro){ S.filtro=d.filtro; const y=scrollY; render(); scrollTo(0,y); return; }
   if(d.oc){
     const x=S.ocorrencias.find(o=>o.id===d.oc); if(!x) return;
@@ -1927,6 +2082,7 @@ document.addEventListener("change", async e=>{
 });
 document.addEventListener("input", e=>{
   if(e.target.id==="tplT"||e.target.id==="tplM"){ clearTimeout(window._pv); window._pv=setTimeout(atualizarPreview,250); }
+  if(["avData","avHorario","avAndares"].includes(e.target.id)){ clearTimeout(window._pv); window._pv=setTimeout(atualizarCamposAviso,200); }
 });
 document.addEventListener("visibilitychange",()=>{
   if(document.hidden) return;
