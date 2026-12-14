@@ -1945,6 +1945,61 @@ function imprimir(html, tamanho){
   st.textContent=`@page{size:${tamanho};margin:0}`;
   setTimeout(()=>window.print(),250);
 }
+
+/* ---- PDF real (funciona no iPhone, inclusive com o app salvo na tela inicial) ---- */
+function carregarScript(src){
+  return new Promise((ok,err)=>{ if(document.querySelector(`script[src="${src}"]`)) return ok();
+    const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=err; document.head.appendChild(s); });
+}
+async function gerarPDF(html, nome){
+  toast("Gerando PDF…");
+  let box;
+  try{
+    await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");
+    await carregarScript("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+    box=document.createElement("div");
+    box.style.cssText="position:fixed;left:-10000px;top:0;width:210mm;z-index:-1";
+    box.innerHTML=html; document.body.appendChild(box);
+    box.querySelectorAll(".f-deco").forEach(e=>e.remove()); // máscara CSS não é suportada na captura
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    await Promise.all([...box.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
+    const folhas=[...box.querySelectorAll(".folha")]; if(!folhas.length) folhas.push(box.firstElementChild);
+    const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",orientation:"portrait",compress:true});
+    for(let i=0;i<folhas.length;i++){
+      const cv=await html2canvas(folhas[i],{scale:2.5,useCORS:true,backgroundColor:"#F1EDE4",logging:false});
+      if(i) pdf.addPage();
+      pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,210,297);
+    }
+    const blob=pdf.output("blob");
+    entregarPDF(blob,nome);
+  }catch(e){
+    console.error(e);
+    toast("Não deu para gerar o PDF aqui. Abrindo a impressão…");
+    document.body.classList.add("print-doc"); imprimir(html,"A4 portrait");
+  }finally{ if(box) box.remove(); }
+}
+function entregarPDF(blob,nome){
+  const file=new File([blob],nome,{type:"application/pdf"});
+  const url=URL.createObjectURL(blob);
+  document.querySelectorAll(".pdf-pronto").forEach(x=>x.remove());
+  const ov=document.createElement("div"); ov.className="pdf-pronto";
+  ov.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;padding:20px";
+  ov.innerHTML=`<div style="background:#1D1D16;color:#F1EDE4;border-radius:18px;padding:20px;width:100%;max-width:420px;font-family:inherit">
+    <b style="display:block;font-size:18px">PDF pronto</b>
+    <span style="display:block;color:#B3AC9E;font-size:14px;margin:4px 0 16px">${esc(nome)}</span>
+    <button class="btn" data-x="share" style="width:100%">Salvar / compartilhar PDF</button>
+    <a href="${url}" download="${esc(nome)}" target="_blank" class="btn sec" style="width:100%;margin-top:10px;display:flex;justify-content:center;text-decoration:none">Abrir PDF</a>
+    <button class="btn sec" data-x="fechar" style="width:100%;margin-top:10px">Fechar</button></div>`;
+  ov.addEventListener("click",async ev=>{
+    const b=ev.target.closest("[data-x]"); if(!b){ if(ev.target===ov) ov.remove(); return; }
+    ev.stopPropagation();
+    if(b.dataset.x==="fechar"){ ov.remove(); return; }
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file],title:nome}); ov.remove(); }catch(e){ if(e.name!=="AbortError") window.open(url,"_blank"); }
+    } else { const a=document.createElement("a"); a.href=url; a.download=nome; document.body.appendChild(a); a.click(); a.remove(); }
+  });
+  document.body.appendChild(ov);
+}
 window.addEventListener("afterprint",()=>{ document.body.classList.remove("print-doc","print-rel"); });
 
 function telaObra(){
@@ -2220,8 +2275,7 @@ async function acao(nome, el){
       case "imprimirTpl": {
         const qr=S.qrCache||gerarQR(`${baseURL()}?c=${S.obra.id}`);
         if(!qr && !confirm("Sem internet para gerar o QR Code agora. Imprimir mesmo assim?")) return;
-        document.body.classList.add("print-doc");
-        imprimir(folhaHTML(S.tpl, val("tplT"), val("tplM"), qr),"A4 portrait"); break;
+        await gerarPDF(folhaHTML(S.tpl, val("tplT"), val("tplM"), qr), `Vectro-${S.tpl}-${(S.obra.nome||"obra").replace(/[^\w]+/g,"-")}.pdf`); break;
       }
     }
   }catch(e){
