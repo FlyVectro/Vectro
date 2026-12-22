@@ -945,6 +945,7 @@ html,body{background:var(--preto);font-family:"DM Sans",system-ui,-apple-system,
 .rk9{list-style:none;margin:6px 0 0;padding:0}.rk9 li{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--fio)}.rk9 i{flex:0 0 26px;font-style:normal;font-size:17px;font-weight:500;color:var(--apoio);font-variant-numeric:tabular-nums}.rk9 li:first-child i{color:#FFE311}.rk9 span{flex:1;min-width:0}.rk9 b{display:block;font-size:16.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk9 small{display:block;font-size:14px;color:var(--apoio);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk9 em{flex:none;font-style:normal;font-size:19px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.rk9 .eu b,.rk9 .eu em{color:#FFE311}.rk-c .sub9{margin-top:14px}
 
 .jg-t{margin-bottom:10px!important}.jg-t img{height:25px;width:auto;margin-right:auto;display:block;filter:brightness(1.35)}.jg-m{padding-top:160px}
+.jg-a{margin-top:22px!important;border-top:1px solid var(--fio)}.jg-a .ps-ic{background:#FFE311!important;color:#1D1D16!important}
 </style>
 </head>
 <body>
@@ -1976,7 +1977,7 @@ function paginaMoradores(){
   const vistos=Number(LS.get(`vistos_${o.id}`)||0);
   const novos=vistos?S.comunicados.filter(c=>(c.criadoEm||0)>vistos).length:0;
   const crono=blocoCrono(o);
-  return palcoCliente(o,calc)+`<div class="colunas">`
+  return palcoCliente(o,calc)+(V3D.ok()?`<button class="passo jg-a" data-act="jogar"><span class="ps-ic">${icon("play")}</span><span><b>Pilote o drone</b><small>Jogue e entre no ranking dos prédios</small></span>${icon("seta")}</button>`:"")+`<div class="colunas">`
     +bl("agora","",blocoMinhaFace(o,calc)+blocoAviso(o))
     +bl("mural","Mural",S.comunicados.length?cartao(blocoMural(S.comunicados,{limite:8})):"",novos?`<span class="badge">${novos===1?"1 nova":novos+" novas"}</span>`:"")
     +bl("fotos","Antes e depois",S.fotos.length?cartao(blocoGaleria(S.fotos)):"")
@@ -2317,7 +2318,7 @@ function telaOperacao(){
     +(o.status==="concluida"?blocoAgora(o):blocoJornada())
     +`<div class="tres"><div><b>${fmtNum(hoje)} m²</b><span>hoje</span></div><div><b>${fmtNum(calc.restante)} m²</b><span>faltam</span></div></div>`
     +`<div class="acoes">${ac("foto","camera","Foto")}${ac("oc","alerta","Ocorrência")}${ac("com","mega","Mural")}${ac("aviso","sino","Aviso")}${ac("crono","cal","Agenda")}${ac("manual","clip","Lançar dia")}</div>`
-    +secao("Cliente")+(S.perfil.papel==="admin"?`<button class="passo" data-act="irAba" data-ab="links"><span class="ps-ic">${icon("qr")}</span><span><b>QR Code do elevador</b><small>Folha pronta para imprimir e links para enviar</small></span>${icon("seta")}</button>`:"")+`<button class="passo" data-act="irAba" data-ab="painel"><span class="ps-ic">${icon("clip")}</span><span><b>Página do síndico</b><small>Relatório, ocorrências e avanço</small></span>${icon("seta")}</button><button class="passo" data-act="irAba" data-ab="moradores"><span class="ps-ic">${icon("pessoas")}</span><span><b>Página dos moradores</b><small>O que abre quando leem o QR Code</small></span>${icon("seta")}</button>`
+    +secao("Cliente")+(S.perfil.papel==="admin"?`<button class="passo" data-act="irAba" data-ab="links"><span class="ps-ic">${icon("qr")}</span><span><b>QR Code do elevador</b><small>Folha pronta para imprimir e links para enviar</small></span>${icon("seta")}</button>`:"")+`<button class="passo" data-act="irAba" data-ab="painel"><span class="ps-ic">${icon("clip")}</span><span><b>Página do síndico</b><small>Relatório, ocorrências e avanço</small></span>${icon("seta")}</button><button class="passo" data-act="irAba" data-ab="moradores"><span class="ps-ic">${icon("pessoas")}</span><span><b>Página dos moradores</b><small>O que abre quando leem o QR Code</small></span>${icon("seta")}</button><button class="passo" data-act="jogar"><span class="ps-ic">${icon("play")}</span><span><b>Jogo do drone</b><small>Jogue como o morador joga</small></span>${icon("seta")}</button>`
     +secao("Diário de obra")+`<div class="card">${blocoDiario({equipe:true,limite:4})}${S.registros.length>4?`<details class="mais9"><summary>Ver mais ${Math.min(S.registros.length,30)-4} dias</summary>${blocoDiario({equipe:true,pular:4,limite:30})}</details>`:""}</div>`
     +(S.comunicados.length?secao("Mural dos moradores")+`<div class="card">${blocoMural(S.comunicados,{equipe:true,limite:10})}</div>`:"")
     +(nf?secao("Fotos")+`<div class="card"><div class="gal">${[...S.fotos].sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0)).map(f=>`<div class="gi" data-foto="${f.id}"><img src="${esc(f.foto)}" alt=""><span class="gt ${esc(f.tipo)}">${esc(TIPOS_FOTO[f.tipo]||"")}</span></div>`).join("")}</div></div>`:"");
@@ -3803,7 +3804,7 @@ function abrirJogo9(){
   async function registra(){ const el=$j("#jgN"), n=el.value.trim().replace(/\s+/g," ").slice(0,14), b=$j("#jgForm .btn"); if(n.length<2){ toast("Escreva seu nome ou apelido"); return el.focus(); } if(FEIO9.test(semAcento(n))){ toast("Escolha outro apelido"); return el.focus(); } b.disabled=true; b.textContent="Salvando"; const d={nome:n,predio:o.nome,obra:o.id,pontos:pts,fase:fase+1};
     try{ await comTempo(DB.rankAdd(d)); LS.set("jogo_nome",n); LS.set("jogo_eu",chJ9(d)); await carregarRank9(true); S.rkA="todos"; const i=melhores9().findIndex(r=>chJ9(r)===chJ9(d)); painel(`<div class="lg9"><h2>${i<0?"Pontuação registrada":`${i+1}º lugar geral`}</h2><p>${fmtNum(pts)} pontos, nível ${fase+1}</p><div class="rk-c">${rankHTML9()}</div><button class="btn" data-j="de novo">Jogar de novo</button><button class="btn sec" data-j="desafio">Desafiar um vizinho</button></div>`); }
     catch(e){ console.warn("ranking",e); b.disabled=false; b.textContent="Entrar"; toast(semPerm(e)?"O ranking ainda não abriu. Seu recorde ficou neste celular":"Sem conexão. Tente de novo"); } }
-  async function desafio(){ const url=`${baseURL()}?c=${o.id}`, text=`Cheguei ao nível ${fase+1} com ${fmtNum(pts)} pontos pilotando o drone da Vectro. Duvido você passar.`; try{ if(navigator.share) await navigator.share({text,url}); else { await navigator.clipboard.writeText(`${text} ${url}`); toast("Desafio copiado. É só colar na conversa"); } }catch(e){ if(e?.name!=="AbortError") toast("Não consegui compartilhar"); } }
+  async function desafio(){ const url=`${baseURL()}?c=${o.id}&jogo=1`, text=`Cheguei ao nível ${fase+1} com ${fmtNum(pts)} pontos pilotando o drone da Vectro. Duvido você passar.`; try{ if(navigator.share) await navigator.share({text,url}); else { await navigator.clipboard.writeText(`${text} ${url}`); toast("Desafio copiado. É só colar na conversa"); } }catch(e){ if(e?.name!=="AbortError") toast("Não consegui compartilhar"); } }
   m.addEventListener("submit",e=>{ e.preventDefault(); registra(); });
   m.addEventListener("click",e=>{ const b=e.target.closest("[data-j]")?.dataset.j; if(!b) return; e.stopPropagation(); if(b==="sair") m.remove(); if(b==="som"){ mudo=!mudo; LS.set("jogo_mudo",mudo?"1":"0"); $j('[data-j=som]').classList.toggle("off",mudo); if(!mudo) somLiga(); } if(b==="ir"||b==="de novo") comeca(); if(b==="prox"){ fase++; montar(); vai(); } if(b==="desafio") desafio(); }); $j('[data-j=som]').classList.toggle("off",mudo);
   /* o drone fica acima do dedo, para a mão não tampar */
@@ -3948,7 +3949,7 @@ document.addEventListener("change",async e=>{ const i=e.target,f=i.files?.[0]; i
     return;
   }
   try{
-    if(S.modo==="moradores"){ await carregarObra(params.get("c")); return render(); }
+    if(S.modo==="moradores"){ await carregarObra(params.get("c")); render(); if(params.get("jogo")&&S.obra) abrirJogo9(); return; }
     if(S.modo==="sindico"){
       const p=await comTempo(DB.painel(params.get("s")));
       if(p) await carregarObra(p.obraId, params.get("s"));
