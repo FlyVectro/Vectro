@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1D1D16">
+<meta name="theme-color" content="#16160F">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -776,6 +776,55 @@ body{font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
 .rl-pe{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:9.5pt;color:#5d5a50}
 .dia .l1 b{font-weight:600}
 .cmp .cmp-t{font-size:13px}
+/* ===== v9: céu da marca, blocos de cor e mais contraste ===== */
+:root{--preto:#16160F;--preto2:#22221A;--preto3:#2E2E25;--linha:#38382e;--tinta:#1D1D16;--ceu9:linear-gradient(112deg,#84A3B3 0%,#A9B4B3 38%,#D8CFA6 68%,#FFE311 118%)}
+html,body{background:var(--preto)}
+.topo{background:rgba(22,22,15,.86)}
+.card,.ob{background:linear-gradient(180deg,#26261e,#212119)}
+.titulo-obra{position:relative;overflow:hidden;margin-top:10px;padding:24px 96px 22px 22px;border-radius:28px;background:var(--ceu9);color:var(--tinta)}
+.titulo-obra h1{font-size:30px;font-weight:700;line-height:1.05;letter-spacing:-.03em}
+.titulo-obra .end{color:#33342b;font-size:15px;margin-top:6px}
+.titulo-obra::after{content:"";position:absolute;right:-34px;top:50%;width:140px;height:144px;margin-top:-72px;background:var(--tinta);opacity:.9;-webkit-mask:var(--img-SYM) center/contain no-repeat;mask:var(--img-SYM) center/contain no-repeat;animation:sim9 26s linear infinite}
+@keyframes sim9{to{transform:rotate(360deg)}}
+.sec-t h2{font-size:22px;letter-spacing:-.02em}
+.cab{background:linear-gradient(150deg,#6b8998 0%,#46575e 34%,#2b2c24 78%)}.cab .end,.cab-stats .k,.cab-stats .s{color:#e2ddd0}.cab-deco{opacity:.16;background:#fff}
+.jor.on{background:var(--amarelo);color:var(--tinta)}.jor.on .j-k,.jor.on .j-s{color:#4a4513}.jor.on .timer{font-size:64px;line-height:1;letter-spacing:-.05em;margin:10px 0 6px}
+.jor.on .btn.lar{background:var(--tinta);color:var(--amarelo)}.jor.on .btn.sec{background:rgba(29,29,22,.13);color:var(--tinta)}
+.tres b{letter-spacing:-.02em}
+.ac{background:linear-gradient(180deg,#26261e,#212119);min-height:104px}.ac .ic{box-sizing:content-box;padding:11px;border-radius:50%;background:rgba(255,227,17,.13)}
+.ac:nth-child(3n+2) .ic{color:var(--azul);background:rgba(132,163,179,.18)}.ac:nth-child(3n) .ic{color:#e9e4d8;background:rgba(233,228,216,.12)}
+.passo{background:linear-gradient(100deg,#34454d,#2a3439)}
+.live .lv-ic{margin:0 6px 0 4px}.live{padding-left:20px}.live .lv-tag{color:var(--amarelo)}
+.dia{position:relative}.dia .c .l1{padding-right:88px}.dia .d-ac{position:absolute;right:-8px;top:6px}
+select.in{padding-left:12px;padding-right:30px;letter-spacing:-.02em;text-overflow:ellipsis}
+.wrap.com-bnav{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.bnav{background:rgba(44,44,35,.9);border:1px solid rgba(241,237,228,.07)}
+.sheet-box{max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
+@media(prefers-reduced-motion:reduce){.titulo-obra::after{animation:none}}
+@media(min-width:960px){.titulo-obra{padding:34px 180px 32px 34px;border-radius:34px}.titulo-obra h1{font-size:40px}.wrap.larga{max-width:1120px}.larga .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 22px;align-items:start}.larga .ld-l{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}}
+/* química e leads */
+.sub9{display:flex;gap:4px;margin-top:14px;padding:4px;border-radius:24px;background:var(--preto2)}.sub9 button{flex:1;min-width:0;min-height:44px;border:0;border-radius:20px;background:none;color:var(--bege);font-size:15px;font-weight:500;cursor:pointer}.sub9 button.on{background:var(--branco);color:var(--tinta);font-weight:600}
+.fala{display:flex;gap:8px}.fala .in{flex:1}.fala .btn{width:auto;margin:0;flex:none;padding:0 18px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}.chs .chip{min-height:42px;font-size:15px;color:var(--branco)}.chs .chip.on{color:var(--tinta);font-weight:600}.chs .chip.nao{opacity:.6}.chs .chip b{font-weight:600;margin-left:5px;opacity:.75}
+.rol{display:flex;flex-wrap:nowrap;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none}.rol::-webkit-scrollbar{display:none}.rol .chip{flex:none}
+.rg{margin-top:18px}.rg>div{display:flex;justify-content:space-between;font-size:15px}.rg b{font-weight:600;font-variant-numeric:tabular-nums}.rg input{width:100%;height:36px;accent-color:var(--amarelo)}
+.qr{margin-top:14px;border-radius:28px;overflow:hidden;background:var(--branco);color:var(--tinta)}
+.qr-c{padding:22px 20px 18px;background:var(--amarelo)}.qr-c p{font-size:14.5px;color:#4a4513}.qr-c h3{font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin-top:3px}
+.qr-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.qr-n b{display:block;font-size:22px;font-weight:700;letter-spacing:-.03em}.qr-n span{font-size:13.5px;color:#4a4513}
+.qr-t{width:100%;border-collapse:collapse}.qr-t td{padding:12px 0;border-bottom:1px solid #dcd6c8;font-size:16px;vertical-align:middle}.qr-t td:last-child{text-align:right;font-weight:700;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}.qr-t small{display:block;font-size:13.5px;color:#5d5a50}.qr-t tr{cursor:pointer}.qr-t tr.ok td{opacity:.38;text-decoration:line-through}.qr-t tr.tt{cursor:default}.qr-t tr.tt td{border:0;font-weight:700}
+.qr-b{padding:6px 20px 20px}.qr-b h4{font-size:17px;font-weight:600;margin:18px 0 6px}.qr-b ol,.qr-b ul{padding-left:20px;font-size:15px;line-height:1.5}.qr-b li+li{margin-top:5px}.qr-b .nt{font-size:14px;color:#5d5a50;margin-top:10px;line-height:1.45}.qr-b a{color:#33525f}
+.qr .btn.sec{background:#dfd9cb;color:var(--tinta)}.qr .btn{background:var(--tinta);color:var(--amarelo)}
+.qr.par .qr-c{background:var(--laranja)}.qr.par .qr-c p{color:#4f3107}
+.al9{margin-top:14px;padding:16px 18px;border-radius:22px;background:rgba(255,179,71,.14);font-size:15px;line-height:1.45}.al9 b{color:var(--laranja);font-weight:600}
+.cod9{margin-top:10px;padding:14px;border-radius:16px;background:#12120c;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#d9d4c8}
+.ed9{display:grid;grid-template-columns:minmax(0,1fr) 92px 84px;gap:8px;align-items:center;margin-top:8px;font-size:15px}.ed9 .in{min-height:44px;padding:8px 10px;text-align:right}.ed9 small{color:var(--bege);text-align:right;font-size:13px}
+.ld{margin-top:12px;padding:16px 18px;border-radius:24px;background:linear-gradient(180deg,#26261e,#212119)}.ld-h{display:flex;gap:12px;align-items:flex-start;width:100%;border:0;background:none;text-align:left;cursor:pointer;padding:0}.ld-h>span:first-child{flex:1;min-width:0}.ld-h b{display:block;font-size:17.5px;font-weight:600;line-height:1.22}.ld-h small{display:block;font-size:14px;color:var(--bege);margin-top:4px}
+.nt9{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;font-style:normal;font-weight:700;font-size:17px;background:var(--preto3)}.nt9.a{background:var(--amarelo);color:var(--tinta)}.nt9.m{background:var(--azul);color:var(--tinta)}
+.mt9{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.mt9 i{font-style:normal;font-size:13.5px;padding:4px 10px;border-radius:9px;background:rgba(241,237,228,.08);color:#d9d4c8}.mt9 i.g{background:rgba(127,212,155,.16);color:var(--verde)}.mt9 i.w{background:rgba(255,179,71,.16);color:var(--laranja)}
+.ld-a{display:flex;gap:8px;margin-top:14px}.ld-a a,.ld-a button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;border:0;border-radius:16px;background:rgba(241,237,228,.08);color:var(--branco);font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}.ld-a .z{flex:1;background:#7FD49B;color:#10301c}.ld-a .ic{width:18px;height:18px;flex:none}
+.st9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.st9 div{padding:14px 14px 13px;border-radius:22px;background:var(--preto2)}.st9 b{display:block;font-size:28px;font-weight:700;letter-spacing:-.04em;line-height:1}.st9 span{font-size:13.5px;color:var(--bege)}
+.lk9{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.lk9 a{display:flex;align-items:center;min-height:48px;padding:8px 14px;border-radius:16px;background:rgba(241,237,228,.08);color:var(--branco);text-decoration:none;font-size:15px;font-weight:500}
+.sheet-box .chs{margin-top:8px}.sheet-box h4{font-size:15px;font-weight:600;margin-top:20px}
 </style>
 </head>
 <body>
@@ -913,6 +962,8 @@ const ICONES = {
   chuva:'<path d="M7 15a4.5 4.5 0 1 1 .8-8.900A5.5 5.5 0 0 1 18.4 8 3.6 3.6 0 0 1 18 15z"/><path d="M9 18.5 8 21M13 18.5 12 21M17 18.5 16 21"/>',
   vento:'<path d="M3 9h11a2.8 2.8 0 1 0-2.700-3.500M3 13h15.500a2.500 2.500 0 1 1-2.400 3.200M3 17h7.500a2.200 2.200 0 1 1-2.100 2.800"/>',
   nuvem:'<path d="M7 18a4.500 4.500 0 1 1 .8-8.900A5.500 5.500 0 0 1 18.400 11 3.600 3.600 0 0 1 18 18z"/>',
+  frasco:'<path d="M9 3h6M10 3v6L4.800 18.200A1.900 1.900 0 0 0 6.500 21h11a1.900 1.900 0 0 0 1.700-2.800L14 9V3"/><path d="M7.500 15h9"/>',
+  alvo:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/>',
   rota:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>'
 };
 const icon = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]||""}</svg>`;
@@ -1029,6 +1080,9 @@ function svgFoto(tipo){
   return "data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240"><rect width="320" height="240" fill="${cor}"/>${tipo==="antes"||tipo==="depois"?jan:""}<g stroke="#00000018">${[...Array(12)].map((_,i)=>`<line x1="0" y1="${i*20}" x2="320" y2="${i*20}"/>`).join("")}</g>${extra}</svg>`);
 }
 
+/* exemplos da demonstração: quantidades e contatos inventados */
+const ADM9={quimica:{base:{nome:"Base de exemplo",itens:[{nome:"Água",papel:"agua",g:7000,preco:1},{nome:"Tensoativo de exemplo",funcao:"limpa e faz espuma",papel:"tensoativo",g:2000,preco:20},{nome:"Solvente de exemplo",funcao:"solta gordura",papel:"solvente",g:500,preco:30},{nome:"Amina de exemplo",funcao:"deixa alcalino",papel:"alcalino",g:100,mm:61.08,preco:40},{nome:"Citrato de exemplo",funcao:"sequestra cálcio",papel:"sequestrante",citrato:true,g:400,mm:294.1,preco:50}],guia:[{t:"Exemplo de tópico",x:["Na sua conta, o guia completo aparece aqui."]}]}},leads:{}};
+function demoReceita9(cat,cid){ const N={"8112500":["Condomínio Edifício Exemplo Azul","Condomínio Residencial Modelo","Condomínio Torre Fictícia"],"6822600":["Administradora Exemplo"]}[cat]||["Empresa de Exemplo"]; return N.map((n,i)=>({cnpj:cat+cid.slice(0,4)+i,razao_social:n.toUpperCase(),descricao_situacao_cadastral:"ATIVA",descricao_tipo_de_logradouro:"RUA",logradouro:"DAS AMOSTRAS",numero:String(100+i*10),bairro:["CENTRO","BATEL","AGUA VERDE"][i],municipio:"CURITIBA",uf:"PR",data_inicio_atividade:`${1996+i*9}-03-01`,ddd_telefone_1:["41955550101","4135550102","0413555103"][i],email:""})); }
 function criarDemo(){
   const h=hojeISO(), agora=Date.now();
   const mem = {
@@ -1101,7 +1155,12 @@ function criarDemo(){
     async delPainel(chave){ delete mem.paineis[chave]; },
     async lista(col,id){ return C(sub(col,id)); },
     async add(col,id,d){ sub(col,id).push({id:rid(10),criadoEm:Date.now(),...C(d)}); },
-    async del(col,id,doc){ mem[col][id]=sub(col,id).filter(x=>x.id!==doc); }
+    async del(col,id,doc){ mem[col][id]=sub(col,id).filter(x=>x.id!==doc); },
+    async admLista(col){ return Object.entries(ADM9[col]).map(([id,d])=>({...C(d),id})); },
+    async admSet(col,id,d){ ADM9[col][id]={...ADM9[col][id],...C(d)}; },
+    async admDel(col,id){ delete ADM9[col][id]; },
+    async admLote(col,L){ L.forEach(d=>ADM9[col][d.id]=C(d)); },
+    async leadsDemo(cat,cid){ await new Promise(r=>setTimeout(r,700)); return {data:demoReceita9(cat,cid),cursor:""}; }
   };
 }
 
@@ -1145,7 +1204,12 @@ async function criarFirebase(){
     delPainel:chave=>deleteDoc(doc(db,"paineis",chave)),
     lista:(col,id)=>lista(ref(col,id)),
     add:(col,id,d)=>fila(addDoc(ref(col,id),{...d,criadoEm:Date.now()})),
-    del:(col,id,d)=>fila(deleteDoc(doc(ref(col,id),d)))
+    del:(col,id,d)=>fila(deleteDoc(doc(ref(col,id),d))),
+    /* química e leads: coleções só da administração */
+    admLista:col=>lista(collection(db,col)),
+    admSet:(col,id,d)=>fila(setDoc(doc(db,col,id),d,{merge:true})),
+    admDel:(col,id)=>fila(deleteDoc(doc(db,col,id))),
+    admLote(col,L){ const b=writeBatch(db); L.forEach(({id,...d})=>b.set(doc(db,col,id),d,{merge:true})); return fila(b.commit()); }
   };
 }
 
@@ -1156,7 +1220,7 @@ const S = {
   modo: params.get("c") ? "moradores" : params.get("s") ? "sindico" : "equipe",
   user:null, perfil:null, obras:[],
   obra:null, registros:[], ocorrencias:[], comunicados:[], fotos:[], chave:null,
-  tela:"lista", aba:"op", acao:null, form:{}, fotoTmp:null,
+  tela:"lista", aba:"op", acao:null, qRec:[], leads:[], form:{}, fotoTmp:null,
   filtro:"Todos", faceSel:null, animou:false, tpl:"inicio"
 };
 
@@ -1876,7 +1940,7 @@ function telaLogin(){
     <section class="lg-hero" id="lgHero">
       <div class="lg-grid"></div>
       <div class="lg-sym" id="lgSym">${simboloLogin()}</div>
-      <div class="lg-top"><img src="${IMG.WM_PRETO}" alt="Vectro"><span class="lg-badge"><i></i>Sistema online</span></div>
+      <div class="lg-top"><img src="${IMG.WM_PRETO}" alt="Vectro"><span class="lg-badge"><i></i>${navigator.onLine?"Sistema online":"Sem internet"}</span></div>
       <div class="lg-head">
         <div class="lg-k">Central de operações</div>
         <h1>Limpeza de fachada<br>com <em>drone</em>.</h1>
@@ -1958,7 +2022,8 @@ function telaLista(){
   const adm=S.perfil.papel==="admin", abaL=adm?(S.form.abaLista||"obras"):"obras";
   const h0=new Date().getHours(), saud=h0>4&&h0<12?"Bom dia":h0>11&&h0<18?"Boa tarde":"Boa noite";
   let h = topo(rotuloEquipe(),`<button class="icon-btn" data-act="sair">Sair</button>`)+`<div class="wrap ${adm?"com-bnav":""}">`;
-  const nav=adm?barra([["obras","Obras","predio"],["equipe","Pessoas","pessoas",S.pend||0]],abaL,"abal"):"";
+  const nav=adm?barra([["obras","Obras","predio"],["quimica","Química","frasco"],["leads","Leads","alvo",S.lPronto?S.leads.filter(vence9).length:0],["equipe","Pessoas","pessoas",S.pend||0]],abaL,"abal"):"";
+  if(abaL==="quimica"||abaL==="leads") return h.replace('<div class="wrap ','<div class="wrap larga ')+(abaL==="quimica"?telaQuimica():telaLeads())+`</div>`+nav;
   if(abaL==="equipe") return h+`<div class="titulo-obra"><h1>Pessoas</h1><div class="end">Equipe da Vectro e síndicos</div></div><div id="usuarios"><div class="card vazio">Carregando…</div></div></div>`+nav;
   const feitas=S.obras.filter(o=>o.status==="concluida"), o=homeObra();
   const card=o=>{ const c=o._calc, st=statusAgora(o);
@@ -2105,7 +2170,7 @@ async function homeAcao(t){
 }
 /* a página inicial aberta acompanha as obras: só lê os registros de novo quando alguma obra mudou */
 async function homeNovidade(){
-  const pode=()=>S.modo==="equipe"&&S.tela==="lista"&&S.perfil?.aprovado&&!ehSindico()&&!document.hidden&&!$(".modal")&&S.form.abaLista!=="equipe"; if(!pode()) return;
+  const pode=()=>S.modo==="equipe"&&S.tela==="lista"&&S.perfil?.aprovado&&!ehSindico()&&!document.hidden&&!$(".modal")&&(S.form.abaLista||"obras")==="obras"; if(!pode()) return;
   const cru=L=>JSON.stringify(L.map(({_calc,_regs,...o})=>o));
   try{ const L=await DB.listarObras(); if(cru(L)===cru(S.obras)) return; await carregarLista(); if(!pode()) return; const y=scrollY, x=$("#hmDias")?.scrollLeft||0; render(); scrollTo(0,y); if($("#hmDias")) $("#hmDias").scrollLeft=x; }catch(e){ console.warn(e); }
 }
@@ -2489,8 +2554,9 @@ function imprimir(html, tamanho){
 
 /* ---- PDF real (funciona no iPhone, inclusive com o app salvo na tela inicial) ---- */
 function carregarScript(src){
-  return new Promise((ok,err)=>{ if(document.querySelector(`script[src="${src}"]`)) return ok();
-    const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=err; document.head.appendChild(s); });
+  /* espera o mesmo carregamento se tocarem duas vezes, e tenta de novo se falhou */
+  const P=carregarScript.p||(carregarScript.p={});
+  return P[src]||(P[src]=new Promise((ok,err)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=e=>{ delete P[src]; s.remove(); err(e); }; document.head.appendChild(s); }));
 }
 async function gerarPDF(html, nome){
   toast("Gerando PDF…");
@@ -2553,7 +2619,7 @@ function telaObra(){
   if(["op","links","config"].includes(S.aba)) h+=`<div class="titulo-obra"><h1>${S.aba==="links"?"Avisos e links":S.aba==="config"?"Ajustes da obra":esc(S.obra.nome)}</h1><div class="end">${esc(S.aba==="op"?S.obra.endereco||"":S.obra.nome)}</div></div>`;
   if(S.aba==="op") h+=telaOperacao();
   if(S.aba==="painel") h+=paginaSindico({equipe:true});
-  if(S.aba==="moradores"){ const m=S.modo; S.modo="moradores"; h+=paginaMoradores(); S.modo=m; }
+  if(S.aba==="moradores"){ const m=S.modo; S.modo="moradores"; try{ h+=paginaMoradores(); }finally{ S.modo=m; } }
   if(S.aba==="config" && adm) h+=formConfig(S.obra);
   if(S.aba==="links" && adm) h+=telaLinks();
   return h+`</div>`+barra(abas,S.aba,"aba");
@@ -2593,8 +2659,8 @@ function renderInterno(){
   }
   if(!S.user){ app.innerHTML=telaLogin(); ligarLogin(); return; }
   if(!S.perfil || !S.perfil.aprovado){ app.innerHTML=telaPendente(); return; }
-  if(S.tela!=="lista"||S.form.abaLista==="equipe") S.hmGiro=null;
-  if(S.tela==="lista"){ app.innerHTML=telaLista(); if(!ehSindico()){ document.querySelectorAll(".rv").forEach(x=>x.classList.add("vis","ja")); homeLigar(); } if(S.form.abaLista==="equipe") carregarUsuarios(); if(ehSindico()){ S.animou=false; animar(); } return; }
+  if(S.tela!=="lista"||(S.form.abaLista||"obras")!=="obras") S.hmGiro=null;
+  if(S.tela==="lista"){ app.innerHTML=telaLista(); if(!ehSindico()){ document.querySelectorAll(".rv").forEach(x=>x.classList.add("vis","ja")); homeLigar(); } if(S.form.abaLista==="equipe") carregarUsuarios(); if(abaAtual9()==="quimica") carregarQuimica(); if(abaAtual9()==="leads") carregarLeads(); if(ehSindico()){ S.animou=false; animar(); } return; }
   if(S.tela==="nova"){ setTimeout(()=>{ ligar3D(); previa3D(); },0); app.innerHTML=topo(rotuloEquipe(),`<button class="icon-btn" data-act="voltar">${icon("volta")}Obras</button>`)+`<div class="wrap">${formConfig(null)}</div>`; return; }
   if(S.tela==="obra"){ app.innerHTML=telaObra(); posRender(); }
 }
@@ -2749,7 +2815,7 @@ async function acao(nome, el){
         await DB.resetSenha(val("lemail")); toast("Enviamos um link para o seu e-mail"); break;
       case "alternarCad": { const em=val("lemail"); S.form.cadastro=!S.form.cadastro; render(); if($("#lemail")) $("#lemail").value=em; break; }
       case "verSenha": { const i=$("#lsenha"); i.type=i.type==="password"?"text":"password"; el.classList.toggle("on"); break; }
-      case "sair": await DB.sair(); break;
+      case "sair": await DB.sair(); S.qPronto=S.lPronto=false; S.qBase=S.qUsa=S.lCfg=null; S.qRec=[]; S.leads=[]; S.form={}; break;
       case "recarregar": location.reload(); break;
       case "voltar": S.tela="lista"; S.obra=null; S.acao=null; S.form={abaLista:S.form.abaLista}; try{ await comTempo(carregarLista()); }catch(e){ console.error(e); } render(); scrollTo(0,0); break;
       case "novaObra": S.tela="nova"; S.form={}; render(); break;
@@ -2999,7 +3065,7 @@ async function clique(e){
   if(d.cv){ const [dd,v]=d.cv.split("|"); const tot=calcular(S.obra,S.registros).areaTot; $("#cLbl").innerHTML=`${fmtCurta(dd)} · <b>${fmtNum(v)} m²</b> acumulados (${Math.round(v/tot*100)}%)`; return; }
   if(d.act) return acao(d.act,t);
   if(d.aba){ S.aba=d.aba; S.form={}; S.fotoTmp=null; S.acao=null; S.animou=false; render(); scrollTo(0,0); return; }
-  if(d.abal){ S.form.abaLista=d.abal; render(); return; }
+  if(d.abal){ S.form.abaLista=d.abal; render(); scrollTo(0,0); return; }
   if(d.tpl){ if(val("tplT")!==S._autoT||val("tplM")!==S._autoM) S.form.tplTxt={...(S.form.tplTxt||{}), [S.tpl]:{t:val("tplT"),m:val("tplM")}}; if($("#avData")) atualizarCamposAviso(); S.tpl=d.tpl; render(); return; }
   if(d.abrir){
     $("#app").innerHTML=`<div class="load"><div><div class="spin"></div>Abrindo obra…</div></div>`;
@@ -3081,6 +3147,242 @@ setInterval(checarNovidade,60000); setInterval(homeNovidade,60000);
 if("serviceWorker" in navigator && location.protocol==="https:" && !DEMO){
   navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
+
+/* =========================================================
+   ÁREA DA ADMINISTRAÇÃO: QUÍMICA E LEADS
+   A fórmula NÃO fica neste arquivo, porque o repositório é público.
+   Ela é importada uma vez e guardada no banco, só para administradores.
+   ========================================================= */
+const REGRAS9=`function vxAdmin() {
+  return request.auth != null
+    && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.papel == 'admin'
+    && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.aprovado == true;
+}
+match /quimica/{id} { allow read, write: if vxAdmin(); }
+match /leads/{id} { allow read, write: if vxAdmin(); }`;
+const semPerm = e => /permission|insufficient/i.test(String(e?.code||e?.message||e));
+const avisoRegras = () => `<div class="al9"><b>Falta liberar esta área no Firebase.</b> Abra o Firestore, em Regras, e cole este trecho logo depois da linha <code>match /databases/{database}/documents {</code>, sem apagar o que já existe. Depois toque em Publicar.</div><div class="cod9">${esc(REGRAS9)}</div><button class="btn sec" data-q="regras">Copiar trecho</button><button class="btn" data-q="tentar">Já publiquei, tentar de novo</button>`;
+const heroi9 = (t,s) => `<div class="titulo-obra"><h1>${t}</h1><div class="end">${s}</div></div>`;
+const n9 = v => Number(String(v??"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."))||0;
+const lim9 = (x,a,b) => Math.min(b,Math.max(a,x));
+const peso9 = g => g>=1000?`${(g/1000).toLocaleString("pt-BR",{maximumFractionDigits:3})} kg`:`${g.toLocaleString("pt-BR",{maximumFractionDigits:g<10?2:g<100?1:0})} g`;
+const vol9 = l => l<1?`${Math.round(l*1000)} ml`:`${l.toLocaleString("pt-BR",{maximumFractionDigits:1})} L`;
+const reais9 = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+/* ---------- química: superfícies. f = força sobre a base (%), s = quanto do solvente fica, pH = alvo na calda (0 = não ajusta), d = partes de água ---------- */
+const SUP9={
+  acm:{n:"ACM pintado",k:/\bacm\b|alucobond|composto|comunica/,f:60,s:.6,pH:8,d:15,t:"3 a 5 minutos",av:["Trabalhe na sombra, com a chapa fria. Não deixe secar.","Enxágue abundante e com baixa pressão. Alta pressão pode danificar o silicone das juntas e a pintura.","Solvente e alcalino fortes atacam a pintura: teste num canto escondido e olhe brilho e cor no dia seguinte.","Peça ao cliente o manual do fabricante do painel, porque a garantia da pintura depende dele."],ft:[["Guia de limpeza Alucobond","https://rapidmaterials.com/cdn/shop/files/ALUCOBOND_PLUS_-_Material_Cleaning_Guide.pdf"],["Guia Alpolic","https://www.networkarchitectural.com.au/wp/wp-content/uploads/2024/10/Cleaning-Procedures-of-ALPOLIC-Coated-with-Lumiflon-LH-rev.pdf"]]},
+  tinta:{n:"Pintura e textura",k:/pintura|tinta|textura|acr[ií]lic|grafiato/,f:80,s:.6,pH:9,d:12,t:"até 5 minutos",av:["Tinta fosca, velha ou que solta pó pode manchar ou desbotar. Teste antes.","Não use em pintura recente. Espere a cura indicada pelo fabricante da tinta."]},
+  vidro:{n:"Vidro comum",k:/vidro|janela|pele de vidro/,f:50,s:.5,pH:8.5,d:15,t:"2 a 3 minutos",av:["Não deixe secar no vidro, porque marca.","Enxágue com água desmineralizada se a água do local for dura.","Não use em vidro com película ou revestimento exposto."]},
+  ceramica:{n:"Cerâmica e pastilha",k:/cer[aâ]mic|pastilha|porcelanato|azulejo/,f:100,s:1,pH:9.5,d:10,t:"5 a 8 minutos",av:["Olhe o rejunte antes: rejunte solto cai com o jato.","Peças soltas viram ocorrência no relatório do síndico."]},
+  concreto:{n:"Concreto e cimento",k:/concreto|cimento|bloco/,f:100,s:1,pH:0,d:10,t:"5 a 10 minutos",av:["Molhe a base antes, para o produto não ser absorvido.","Não remove eflorescência (mancha branca de sal)."]},
+  granito:{n:"Granito",k:/granito/,f:80,s:.6,pH:8.5,d:12,t:"até 5 minutos",av:["Pedra é porosa: teste e enxágue bastante.","Se tiver selador ou resina, teste se ele não esbranquiça."]},
+  marmore:{n:"Mármore e calcária",k:/m[aá]rmore|travertino|calc[aá]ri/,nao:"Os sequestrantes da fórmula podem tirar cálcio da pedra e apagar o brilho. Use limpador próprio para pedra calcária."},
+  anod:{n:"Alumínio anodizado",k:/anodizad|esquadria|alum[ií]nio/,nao:"Anodizado sem verniz mancha com produto alcalino. O guia AAMA 609 manda evitar limpadores alcalinos e ácidos agressivos. Proteja ou use detergente neutro indicado pelo fabricante.",ft:[["Guia AAMA 609","https://amicoarchitectural.com/wp-content/uploads/2024/01/AAMA-609_10-09-Cleaning-and-Maintenance-Guide.pdf"]]},
+  poli:{n:"Policarbonato e acrílico",k:/policarbonato|cobertura transparente/,nao:"Glicol éter e amina podem trincar ou esbranquiçar o plástico. Não aplique, e proteja se estiver na descida da espuma."},
+  pel:{n:"Vidro com película",k:/pel[ií]cula|insulfilm/,nao:"O produto pode atacar a cola e a película. Não aplique."}
+};
+const SUJ9={leve:{n:"Leve",f:-15,d:3},media:{n:"Média",f:0,d:0},pesada:{n:"Pesada",f:20,d:-3}};
+
+/* pH calculado pelo equilíbrio da amina com o citrato. É estimativa: quem decide é o medidor. */
+function ph9(m,cs,ca,N){ const k=1/(1+N); m*=k; cs*=k; ca*=k; let a=2,b=13.8;
+  for(let i=0;i<60;i++){ const p=(a+b)/2,H=10**-p,x1=10**(p-3.13),x2=x1*10**(p-4.76),x3=x2*10**(p-6.4),D=1+x1+x2+x3;
+    const q=m/(1+10**(p-9.5))+3*cs+H-10**(p-14)-(cs+ca)*(x1+2*x2+3*x3)/D; if(q>0) a=p; else b=p; } return (a+b)/2; }
+const mols9 = L => { const r={m:0,cs:0}; L.forEach(i=>{ if(i.papel==="alcalino") r.m+=i.g*(i.pur||1)/(i.mm||61.08); if(i.citrato) r.cs+=i.g*(i.pur||1)/(i.mm||294.1); }); return r; };
+/* gramas de ácido cítrico anidro por kg de concentrado para a calda chegar no pH pedido */
+function acido9(L,N,alvo){ const {m,cs}=mols9(L); if(!alvo||!m||ph9(m,cs,0,N)<=alvo+.02) return 0; let a=0,b=2; for(let i=0;i<50;i++){ const c=(a+b)/2; ph9(m,cs,c,N)>alvo?a=c:b=c; } return (a+b)/2*192.12; }
+const porKg9 = B => { const t=B.itens.reduce((s,i)=>s+Number(i.g||0),0)||1; return B.itens.map(i=>({...i,g:i.g*1000/t})); };
+function calc9(B,q){
+  const s=SUP9[q.sup], base=porKg9(B), f=q.f/100, N=q.d;
+  const conc=q.un==="kg"?q.qt:q.un==="l"?q.qt/(1+N):q.qt*q.lm/(1+N);
+  const calda=conc*(1+N), m2=q.lm?calda/q.lm:0, r={N,conc,calda,m2};
+  if(q.modo==="pronto"){ const N2=Math.round((1+N)/f-1), V=calda, prod=V/(1+N2), ac=acido9(base,N2,q.pH)*prod, M=mols9(base);
+    return {...r,N:N2,conc:prod,calda:V,linhas:[{nome:B.nome||"Produto pronto",funcao:"concentrado",g:prod*1000,vol:true},{nome:"Água",g:V*N2/(1+N2)*1000,vol:true,agua:true},...(ac>.05?[{nome:"Ácido cítrico anidro",funcao:"dissolver antes em água",g:ac}]:[])],ph:ph9(M.m,M.cs,ac/prod/192.12||0,N2)}; }
+  const L=base.filter(i=>i.papel!=="agua").map(i=>({...i,g:i.g*(i.papel==="solvente"?f*(f>=1?1:s.s||1):i.papel==="sequestrante"?.5+.5*f:f)}));
+  const ac=acido9(L,N,q.pH), sol=L.reduce((x,i)=>x+i.g,0)+ac, ag=base.find(i=>i.papel==="agua")||{nome:"Água deionizada",preco:0};
+  const T=[{...ag,g:1000-sol},...L,...(ac>.05?[{nome:"Ácido cítrico anidro",funcao:"ajusta o pH, entra por último",papel:"acido",g:ac,preco:B.precoAcido||0}]:[])].map(i=>({...i,g:i.g*conc}));
+  const M=mols9(L); return {...r,linhas:T,total:conc*1000,custo:T.reduce((x,i)=>x+i.g/1000*(i.preco||0),0),semPreco:T.filter(i=>!i.preco).map(i=>i.nome),ph:ph9(M.m,M.cs,ac/192.12,N),phC:ph9(M.m,M.cs,ac/192.12,0)};
+}
+function padrao9(sup,suj){ const s=SUP9[sup],j=SUJ9[suj]; return {f:lim9((s.f||60)+j.f,40,100),d:Math.max(8,(s.d||12)+j.d),pH:s.pH||0}; }
+const q0 = () => ({sup:"acm",suj:"media",un:"kg",qt:10,lm:.5,modo:"novo",...padrao9("acm","media")});
+/* entende o pedido escrito: "hoje vou limpar ACM, um pouco mais fraca, 20 kg" */
+function ler9(t){
+  const x=t.toLowerCase(), q=S.q; let ok=[]; const sup=Object.keys(SUP9).find(k=>k==="anod"?/anodizad/.test(x):SUP9[k].k.test(x))||(/alum[ií]nio|esquadria/.test(x)?"anod":null); if(sup){ q.sup=sup; ok.push(SUP9[sup].n); }
+  if(/muito suj|pesad|encardid|limo|fuligem|preta/.test(x)) q.suj="pesada"; else if(/pouco suj|sujeira leve|poeira/.test(x)) q.suj="leve"; else if(sup) q.suj="media";
+  Object.assign(q,padrao9(q.sup,q.suj));
+  if(/frac|suave|mais leve/.test(x)){ q.f=lim9(Math.round(q.f*(/bem|muito/.test(x)?.65:.8)/5)*5,40,100); ok.push("mais fraca"); } else if(/mais fort|bem forte|potente/.test(x)){ q.f=lim9(q.f+20,40,100); ok.push("mais forte"); }
+  const m=x.match(/(\d+(?:[.,]\d+)*)\s*(kg|quilos?|m2|m²|metros?|litros?|l\b)/); if(m){ q.qt=n9(m[1])||q.qt; q.un=/^m/.test(m[2])?"m2":/^l/.test(m[2])&&/calda|mistura|dilu[ií]d|pront[ao] para/.test(x)?"l":"kg"; ok.push(`${m[1]} ${m[2]}`); }
+  const d=x.match(/1\s*[:x]\s*(\d+)/)||x.match(/(\d+)\s*[:x]\s*1\b/); if(d) q.d=lim9(+d[1],3,40); const p=x.match(/ph\s*(\d+(?:[.,]\d)?)/); if(p) q.pH=lim9(n9(p[1]),7,10.5);
+  toast(ok.length?`Entendi: ${ok.join(", ")}`:"Não reconheci a superfície. Escolha abaixo.");
+}
+const baseAtual9 = () => S.qUsa || S.qBase;
+function resultado9(){
+  const q=S.q,s=SUP9[q.sup],B=baseAtual9(); if(!B) return "";
+  if(s.nao) return `<div class="qr par"><div class="qr-c"><p>${esc(s.n)}</p><h3>Não aplique este produto aqui</h3></div><div class="qr-b"><p style="margin-top:16px;font-size:16px">${esc(s.nao)}</p>${fontes9(s)}</div></div>`;
+  if(!(q.qt>0)) return `<div class="card vazio">Informe a quantidade para calcular.</div>`;
+  const r=calc9(B,q), novo=q.modo==="novo", feitos=S.qOk||(S.qOk={});
+  return `<div class="qr"><div class="qr-c"><p>${esc(s.n)}, sujeira ${SUJ9[q.suj].n.toLowerCase()}</p><h3>${novo?`${r.conc.toLocaleString("pt-BR",{maximumFractionDigits:2})} kg de concentrado, força ${q.f}%`:`${vol9(r.calda)} de calda com o produto pronto`}</h3>
+    <div class="qr-n"><div><b>1:${r.N}</b><span>produto e água</span></div><div><b>${vol9(r.calda)}</b><span>de calda</span></div><div><b>${fmtNum(Math.round(r.m2))} m²</b><span>a ${q.lm.toLocaleString("pt-BR")} L/m²</span></div></div></div>
+    <div class="qr-b"><table class="qr-t">${r.linhas.map((l,i)=>`<tr class="${feitos[i]?"ok":""}" data-q="ok|${i}"><td>${esc(l.nome)}${l.funcao?`<small>${esc(l.funcao)}</small>`:""}</td><td>${l.vol?vol9(l.g/1000):peso9(l.g)}</td></tr>`).join("")}${novo?`<tr class="tt"><td>Total</td><td>${peso9(r.total)}</td></tr>`:""}</table>
+    <p class="nt">Toque em cada item depois de pesar.</p>
+    <h4>pH esperado</h4><p style="font-size:15px">${novo?`Cerca de ${fmtNum(r.phC)} no concentrado e `:"Cerca de "}<b>${fmtNum(r.ph)} na calda</b>. É estimativa: meça com o medidor e coloque o ácido aos poucos, parando no pH certo.</p>
+    ${novo&&r.custo?`<h4>Custo</h4><p style="font-size:15px"><b>${reais9(r.custo)}</b> o lote, ${reais9(r.custo/r.conc)} por kg, ${reais9(r.custo/Math.max(r.m2,1))} por m².${r.semPreco.length?` Sem preço: ${esc(r.semPreco.join(", "))}.`:""}</p>`:""}
+    <h4>Como preparar</h4><ol>${passos9(B,r,q).map(p=>`<li>${esc(p)}</li>`).join("")}</ol>
+    <h4>Na fachada</h4><ul><li>Tempo de contato: ${s.t}.</li>${s.av.map(a=>`<li>${esc(a)}</li>`).join("")}</ul>
+    <p class="nt"><b>Receita ainda não testada.</b> Faça antes um piloto de 200 g, deixe 24 horas e aplique numa área pequena. ${novo?"":"Usando o produto pronto, o solvente continua na proporção da base. Para superfície sensível, prefira fazer um lote novo."}</p>${fontes9(s)}
+    <div class="row2"><button class="btn" data-q="salvar">Salvar receita</button><button class="btn sec" data-q="pdf">Gerar PDF</button></div></div></div>`;
+}
+const fontes9 = s => s.ft?`<p class="nt">Fontes: ${s.ft.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join(", ")}.</p>`:"";
+function passos9(B,r,q){
+  const ac=r.linhas.find(l=>/cítrico/.test(l.nome)), aci=ac?`Dissolva ${peso9(ac.g)} de ácido cítrico no dobro do peso em água, tirada da água da receita. Adicione aos poucos, misturando e medindo o pH da calda, e pare quando chegar em ${fmtNum(q.pH)}.`:null;
+  if(q.modo==="pronto") return [`Coloque ${vol9(r.linhas[1].g/1000)} de água no galão.`,`Adicione ${vol9(r.conc)} do produto pronto e misture devagar, sem fazer espuma.`,...(aci?[aci]:[]),"Use no mesmo dia."];
+  return [...(B.passos?.length?B.passos:["Siga a ordem de adição do seu protocolo, com agitação lenta."]),...(aci?[aci]:[]),"Deixe descansar 24 horas. Precisa ficar límpido, sem grumos e sem separar.","Etiquete com nome, data, pH e diluição."];
+}
+function telaQuimica(){
+  const q=S.q||(S.q=q0()), ab=S.qAba||"criar"; let h=heroi9("Química","Receitas para cada tipo de fachada");
+  if(S.qErro) return h+(semPerm(S.qErro)?avisoRegras():`<div class="card vazio">Não consegui abrir as receitas. Confira a internet.<button class="btn sec" data-q="tentar">Tentar de novo</button></div>`);
+  if(!S.qPronto) return h+`<div class="card vazio">Abrindo receitas…</div>`;
+  if(!S.qBase) return h+`<div class="card"><h3>Importe a receita base</h3><p class="muted">O repositório do app é público, então a fórmula não vai no código. Escolha o arquivo da receita base. Ele fica guardado no banco, só para administradores.</p>
+    <label class="btn" style="cursor:pointer">Escolher arquivo<input type="file" id="qArq" accept=".json,.txt,application/json,text/plain" hidden></label><label class="f"><span>Ou cole o conteúdo aqui</span><textarea class="in" id="qCola" placeholder="{ … }"></textarea></label><button class="btn sec" data-q="colar">Importar texto</button></div>`;
+  h+=`<div class="sub9">${[["criar","Criar"],["salvas",`Salvas${S.qRec.length?` ${S.qRec.length}`:""}`],["base","Base"],["guia","Guia"]].map(([k,n])=>`<button class="${ab===k?"on":""}" data-q="aba|${k}">${n}</button>`).join("")}</div>`;
+  if(ab==="criar") h+=`<div class="duas"><div><div class="card"><h3>O que você vai limpar hoje?</h3><div class="fala"><input class="in" id="qTxt" placeholder="Ex.: ACM, mais fraca, 20 kg" aria-label="Escreva o pedido"><button class="btn" data-q="ler">Montar</button></div>
+      <label class="f"><span>Superfície</span></label><div class="chs">${Object.entries(SUP9).map(([k,s])=>`<button class="chip ${q.sup===k?"on":""} ${s.nao?"nao":""}" data-q="sup|${k}">${s.n}</button>`).join("")}</div>
+      <label class="f"><span>Sujeira</span></label><div class="seg" style="grid-template-columns:repeat(3,1fr)">${Object.entries(SUJ9).map(([k,s])=>`<button class="${q.suj===k?"on":""}" data-q="suj|${k}">${s.n}</button>`).join("")}</div>
+      <label class="f"><span>Como vai fazer</span></label><div class="seg" style="grid-template-columns:1fr 1fr">${[["novo","Lote novo"],["pronto","Já tenho pronto"]].map(([k,n])=>`<button class="${q.modo===k?"on":""}" data-q="modo|${k}">${n}</button>`).join("")}</div>
+      <label class="f"><span>Quantidade</span><input class="in" id="qQt" inputmode="decimal" value="${String(q.qt).replace(".",",")}"></label><div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:8px">${[["kg","kg de produto"],["l","L de calda"],["m2","m² de fachada"]].map(([k,n])=>`<button class="${q.un===k?"on":""}" data-q="un|${k}">${n}</button>`).join("")}</div>
+      <div class="rg"><div><span>Força sobre a base</span><b id="v_f">${q.f}%</b></div><input type="range" data-qr="f" min="40" max="100" step="5" value="${q.f}" aria-label="Força"></div>
+      <div class="rg"><div><span>Diluição</span><b id="v_d">1:${q.d}</b></div><input type="range" data-qr="d" min="5" max="30" value="${q.d}" aria-label="Diluição"></div>
+      <div class="rg"><div><span>pH da calda</span><b id="v_pH">${q.pH?fmtNum(q.pH):"sem ajuste"}</b></div><input type="range" data-qr="pH" min="7.5" max="11" step=".5" value="${q.pH||11}" aria-label="pH da calda"></div>
+      <div class="rg"><div><span>Consumo de calda</span><b id="v_lm">${q.lm.toLocaleString("pt-BR")} L/m²</b></div><input type="range" data-qr="lm" min=".1" max="2" step=".1" value="${q.lm}" aria-label="Consumo por metro quadrado"></div>
+    </div></div><div>${S.qUsa?`<div class="al9"><b>Usando a fórmula salva em ${esc(S.qUsa.nome||"receita")}.</b> <button class="hm-lk" data-q="soltar">Voltar para a base atual</button></div>`:""}<div id="qRes" aria-live="polite">${resultado9()}</div></div></div>`;
+  if(ab==="salvas") h+=S.qRec.length?S.qRec.map(r=>`<div class="card"><button class="ld-h" data-q="abrir|${r.id}"><span><b>${esc(r.nome)}</b><small>${esc([fmtData(r.data),r.autor,`força ${r.q.f}%`,`1:${r.q.d}`].filter(Boolean).join(", "))}</small></span>${icon("seta")}</button>
+      <div class="mt9"><i class="${r.status==="Aprovada"?"g":r.status==="Reprovada"?"w":""}">${esc(r.status||"Piloto")}</i>${r.phMed?`<i>pH medido ${esc(r.phMed)}</i>`:""}</div>${r.nota?`<p class="muted" style="margin-top:10px">${esc(r.nota)}</p>`:""}<div class="ld-a"><button data-q="teste|${r.id}">Anotar teste</button><button data-q="apagar|${r.id}" aria-label="Apagar receita">${icon("lixo")}</button></div></div>`).join(""):`<div class="card vazio">As receitas que você salvar aparecem aqui, com o resultado de cada teste.</div>`;
+  if(ab==="base"){ const B=S.qBase,t=B.itens.reduce((s,i)=>s+Number(i.g||0),0); h+=`<div class="card"><h3>${esc(B.nome||"Receita base")}</h3><p class="muted">Tudo é calculado a partir daqui. Mude só depois de testar.</p><div class="ed9"><span></span><small>gramas</small><small>R$ por kg</small></div>${B.itens.map((i,k)=>`<div class="ed9"><span>${esc(i.nome)}</span><input class="in" inputmode="decimal" data-eg="${k}" value="${String(i.g).replace(".",",")}" aria-label="Gramas de ${esc(i.nome)}"><input class="in" inputmode="decimal" data-ep="${k}" value="${i.preco?String(i.preco).replace(".",","):""}" aria-label="Preço de ${esc(i.nome)}"></div>`).join("")}<div class="ed9"><span>Ácido cítrico anidro</span><small>calculado</small><input class="in" inputmode="decimal" id="ePa" value="${B.precoAcido?String(B.precoAcido).replace(".",","):""}" aria-label="Preço do ácido cítrico"></div><p class="dica">Soma atual: ${peso9(t)}.</p><button class="btn" data-q="salvarBase">Salvar base</button><label class="btn sec" style="cursor:pointer">Importar outra base<input type="file" id="qArq" accept=".json,.txt,application/json,text/plain" hidden></label></div>`; }
+  if(ab==="guia"){ const G=S.qBase.guia||[]; h+=`<div class="card faq">${G.map(g=>`<details><summary>${esc(g.t)}</summary>${(g.x||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${(g.l||[]).map(([n,u])=>/^https:/.test(u)?`<p><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></p>`:"").join("")}</details>`).join("")||`<div class="vazio">O guia vem junto com o arquivo da receita base.</div>`}</div>`+secao("Superfícies")+`<div class="card faq">${Object.values(SUP9).map(s=>`<details><summary>${s.n}${s.nao?" (não aplicar)":""}</summary>${s.nao?`<p>${s.nao}</p>`:`<p>Ponto de partida: força ${s.f}%, 1:${s.d}, ${s.pH?`pH ${fmtNum(s.pH)} na calda`:"sem ajuste de pH"}, contato de ${s.t}.</p>${s.av.map(a=>`<p>${a}</p>`).join("")}`}</details>`).join("")}</div>`; }
+  return h;
+}
+async function carregarQuimica(){ if(S.qPronto||S.qIndo||S.qErro) return; S.qIndo=1;
+  try{ const L=await comTempo(DB.admLista("quimica")); S.qBase=L.find(x=>x.id==="base")||null; S.qRec=L.filter(x=>x.id!=="base"&&x.q).sort((a,b)=>(b.criadoEm||0)-(a.criadoEm||0)); S.qPronto=true; S.qErro=null; }catch(e){ console.error(e); S.qErro=e; }
+  S.qIndo=0; if(abaAtual9()==="quimica") render(); }
+const abaAtual9 = () => S.tela==="lista"&&S.perfil?.papel==="admin"?S.form.abaLista||"obras":"";
+async function importar9(txt){
+  let d; try{ d=JSON.parse(txt.trim().replace(/^\uFEFF/,"")); }catch{ return toast("O arquivo não está no formato certo"); }
+  if(!Array.isArray(d.itens)||!d.itens.length||d.itens.some(i=>!i.nome||!(Number(i.g)>0))||!d.itens.some(i=>i.papel==="agua")) return toast("Faltam ingredientes nesse arquivo");
+  if(S.qBase&&!await confirma("Trocar a receita base?",{texto:"As receitas salvas continuam com a fórmula antiga.",ok:"Trocar"})) return;
+  try{ await DB.admSet("quimica","base",{...d,em:Date.now(),por:S.perfil.nome||""}); S.qPronto=false; S.qUsa=null; toast("Receita base guardada"); await carregarQuimica(); }catch(e){ if(semPerm(e)){ S.qErro=e; render(); } else toast(msgErro(e)); }
+}
+function pdf9(){
+  const q=S.q,B=baseAtual9(),s=SUP9[q.sup],r=calc9(B,q);
+  gerarPDF(`<div class="folha rl"><div class="rl-capa"><div class="rl-top"><img src="${IMG.WM_BEGE}"><span>${fmtData(hojeISO())}</span></div><div class="rl-h"><h1 style="font-size:26pt">${esc(s.n)}, força ${q.f}%</h1></div></div><div class="rl-c"><p class="rl-tx" style="margin-top:4mm">${q.modo==="novo"?`${fmtNum(r.conc)} kg de concentrado. `:""}Diluição 1:${r.N}, ${vol9(r.calda)} de calda, pH estimado de ${fmtNum(r.ph)}. Contato de ${s.t}.</p><table class="rl-t" style="margin-top:4mm"><tr><th>Matéria-prima</th><th style="text-align:right">Quantidade</th></tr>${r.linhas.map(l=>`<tr><td>${esc(l.nome)}</td><td style="text-align:right"><b>${l.vol?vol9(l.g/1000):peso9(l.g)}</b></td></tr>`).join("")}</table><p class="rl-tx" style="margin-top:7mm;font-size:11pt">Receita experimental. Faça piloto de 200 g e teste antes em área pequena.</p></div><div class="rl-pe"><span>Vectro, uso interno</span><span>${esc(S.perfil.nome||"")}, folha 1 de 2</span></div></div><div class="folha rl"><div class="rl-c"><h2>Preparo</h2><ol style="padding-left:5mm;font-size:10.5pt;line-height:1.45">${passos9(B,r,q).map(p=>`<li>${esc(p)}</li>`).join("")}</ol><h2 style="margin-top:5mm">Cuidados</h2><ul style="padding-left:5mm;font-size:10.5pt;line-height:1.45">${s.av.map(a=>`<li>${esc(a)}</li>`).join("")}<li>Óculos, luvas e avental. Nunca misture com água sanitária.</li><li>Receita experimental: teste antes em área pequena.</li></ul></div><div class="rl-pe"><span>Vectro, uso interno</span><span>${esc(S.perfil.nome||"")}, folha 2 de 2</span></div></div>`,`Vectro ${s.n} ${hojeISO()}.pdf`);
+}
+function folha9(html){ $(".modal")?.remove(); const m=document.createElement("div"); m.className="modal sheet"; m.innerHTML=`<div class="sheet-box" role="dialog" aria-modal="true">${html}</div>`; document.body.appendChild(m); return m; }
+
+/* ---------- leads: cadastro aberto do CNPJ (Receita Federal), pela API gratuita Minha Receita ---------- */
+const LCAT={"8112500":"Condomínios","6822600":"Administradoras","5510801":"Hotéis","8610101":"Hospitais","4511101":"Concessionárias","8531700":"Faculdades"};
+const LCID={"4106902":"Curitiba","4125506":"São José dos Pinhais","4119152":"Pinhais","4101804":"Araucária","4105805":"Colombo","4209102":"Joinville","4205407":"Florianópolis","4202008":"Balneário Camboriú","4208302":"Itapema","4202404":"Blumenau"};
+const LST={novo:"Novo",contatado:"Contatado",conversa:"Em conversa",proposta:"Proposta enviada",fechado:"Fechado",perdido:"Sem interesse",nao:"Não contatar"};
+const MSG9="Olá! Aqui é {eu}, da Vectro. Fazemos limpeza de fachada com drone, sem andaime e sem balancim. Posso te mandar um vídeo rápido e um orçamento para {nome}? Se não for você quem cuida disso, pode me passar o contato do síndico ou responsável? Se preferir não receber mensagens, é só avisar.";
+const cfg9 = () => ({cats:["8112500","6822600"],cids:["4106902"],auto:true,msg:MSG9,cur:{},bairros:"",...(S.lCfg||{})});
+const nomeP9 = t => String(t||"").toLowerCase().replace(/(^|[\s.\-\/(])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(D[aeo]s?|E)\b/g,x=>x.toLowerCase()).replace(/\b(Ii|Iii|Iv|Vi|Vii|Viii|Ix|Ltda|Sa)\b/g,x=>x==="Ltda"?x:x.toUpperCase());
+/* telefone do cadastro vem de vários jeitos; aqui vira número de verdade ou é descartado */
+function tel9(v){ let d=String(v||"").replace(/\D/g,"").replace(/^0+/,""); if(d.length>11&&d.startsWith("55")) d=d.slice(2);
+  if(d.length===11&&d[2]==="9") return {d,t:"cel"}; if(d.length===10&&/[6-9]/.test(d[2])) return {d:d.slice(0,2)+"9"+d.slice(2),t:"cel"}; if(d.length===10&&/[2-5]/.test(d[2])) return {d,t:"fixo"}; if(d.length===9&&d.slice(0,2)==="41") return {d:"413"+d.slice(2),t:"antigo"}; return null; }
+const mostraTel9 = d => d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+function deReceita9(e,cat){
+  if(!/ATIVA/i.test(e.descricao_situacao_cadastral||"")||/INATIVA/i.test(e.descricao_situacao_cadastral||"")) return null; const tel=[tel9(e.ddd_telefone_1),tel9(e.ddd_telefone_2)].filter(Boolean).filter((x,i,a)=>a.findIndex(y=>y.d===x.d)===i); if(!tel.length) return null;
+  return {id:String(e.cnpj).replace(/\D/g,""),n:nomeP9(e.nome_fantasia||e.razao_social),end:nomeP9([[e.descricao_tipo_de_logradouro,e.logradouro].filter(Boolean).join(" "),e.numero].filter(Boolean).join(", ")),bairro:nomeP9(e.bairro),cid:nomeP9(e.municipio),uf:e.uf||"",cat,ano:Number(String(e.data_inicio_atividade||"").slice(0,4))||0,tel,mail:String(e.email||"").toLowerCase(),st:"novo",em:Date.now()}; }
+/* prioridade: soma sinais que dá para explicar */
+function nota9(l){ const R=[]; let p=25; const id=l.ano?new Date().getFullYear()-l.ano:0;
+  if(l.suj==="suja"){ p+=35; R.push(["Fachada suja","w"]); } else if(l.suj==="media") p+=12; else if(l.suj==="limpa"){ p-=45; R.push(["Fachada limpa",""]); }
+  if(id>=25) p+=22; else if(id>=15) p+=16; else if(id>=8) p+=8; if(l.ano) R.push([`Cadastro de ${l.ano}`,""]);
+  const t=l.tel?.[0]?.t, cel=l.tel?.some(x=>x.t==="cel"); if(cel){ p+=20; R.push(["Celular","g"]); } else if(t==="fixo"){ p+=8; R.push(["Telefone fixo",""]); } else if(t==="antigo"){ p+=2; R.push(["Número antigo, confira","w"]); }
+  if(l.cat==="6822600"){ p+=14; R.push(["Cuida de vários prédios","g"]); } if(l.mail) p+=3; if(cfg9().bairros&&l.bairro&&semAcento(cfg9().bairros).split(",").some(b=>b.trim()&&semAcento(l.bairro).includes(b.trim()))){ p+=10; R.push(["Bairro preferido","g"]); }
+  return {p:lim9(p,1,99),R}; }
+const vence9 = l => l.st!=="novo"&&!["fechado","perdido","nao"].includes(l.st)&&l.ret&&l.ret<=hojeISO();
+const endereco9 = l => [l.end,l.bairro,l.cid,l.uf].filter(Boolean).join(", ");
+const telZap9 = l => l.tel?.find(x=>x.t==="cel")||l.tel?.[0];
+const zap9 = l => { const t=telZap9(l); return t?`https://wa.me/55${t.d}?text=${encodeURIComponent(cfg9().msg.replace(/{eu}/g,(S.perfil.nome||"").split(" ")[0]||"a equipe").replace(/{nome}/g,l.n).replace(/{bairro}/g,l.bairro||"sua região"))}`:""; };
+const LF={novos:["Novos",l=>l.st==="novo"],hoje:["Retornar",vence9],andam:["Em andamento",l=>["contatado","conversa","proposta"].includes(l.st)],fechado:["Fechados",l=>l.st==="fechado"],fora:["Encerrados",l=>["perdido","nao"].includes(l.st)]};
+function cartaoLead(l){ const {p,R}=nota9(l),z=zap9(l),t=telZap9(l);
+  return `<div class="ld"><button class="ld-h" data-l="ver|${l.id}"><span><b>${esc(l.n)}</b><small>${esc(endereco9(l))}</small></span><i class="nt9 ${p>=70?"a":p>=50?"m":""}" aria-label="Prioridade ${p} de 99">${p}</i></button>
+    <div class="mt9">${l.st!=="novo"?`<i>${LST[l.st]}</i>`:""}${vence9(l)?`<i class="w">Retornar ${quando(l.ret).toLowerCase()}</i>`:""}${R.map(([x,c])=>`<i class="${c}">${esc(x)}</i>`).join("")}</div>
+    ${l.st==="nao"?"":`<div class="ld-a">${z?`<a class="z" href="${esc(z)}" target="_blank" rel="noopener" data-l="zap|${l.id}">WhatsApp</a>${t.t!=="cel"?`<a href="tel:+55${t.d}">Ligar</a>`:""}`:`<button class="z" data-l="ver|${l.id}">Adicionar número</button>`}<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(endereco9(l))}" target="_blank" rel="noopener">Ver fachada</a></div>`}</div>`; }
+function telaLeads(){
+  let h=heroi9("Leads","Prédios e empresas para oferecer a limpeza"); if(S.lErro) return h+(semPerm(S.lErro)?avisoRegras():`<div class="card vazio">Não consegui abrir os leads. Confira a internet.<button class="btn sec" data-q="tentar">Tentar de novo</button></div>`); if(!S.lPronto) return h+`<div class="card vazio">Abrindo leads…</div>`;
+  const L=S.leads,f=S.lF||"novos",c=cfg9(),b=S.lB||"",busca=semAcento(S.lQ||""), noF=L.filter(LF[f][1]);
+  const V=noF.filter(l=>(!b||l.bairro===b)&&(!S.lCat||l.cat===S.lCat)&&(!S.lCel||l.tel?.some(t=>t.t==="cel"))&&(!busca||semAcento([l.n,l.end,l.bairro].join(" ")).includes(busca))).sort((a,x)=>nota9(x).p-nota9(a).p||a.n.localeCompare(x.n)), n=S.lN||20;
+  const bs=Object.entries(noF.reduce((o,l)=>{ if(l.bairro) o[l.bairro]=(o[l.bairro]||0)+1; return o; },{})).sort((a,x)=>x[1]-a[1]).slice(0,40), cats=[...new Set(noF.map(l=>l.cat))].filter(k=>LCAT[k]);
+  h+=`<div class="st9"><div><b>${L.filter(LF.novos[1]).length}</b><span>novos</span></div><div><b>${L.filter(vence9).length}</b><span>para retornar</span></div><div><b>${L.filter(LF.fechado[1]).length}</b><span>fechados</span></div></div>
+    <div class="ld-a"><button class="z" style="background:var(--amarelo);color:var(--tinta)" data-l="buscar" ${S.lBusc?"disabled":""}>${S.lBusc?"Buscando…":"Buscar mais leads"}</button><button data-l="novo" aria-label="Adicionar fachada que vi na rua">${icon("mais")}Vi na rua</button><button data-l="cfg" aria-label="Ajustes da busca">${icon("ajustes")}</button></div>
+    ${S.lMsg?`<div class="al9" role="status">${S.lMsg}</div>`:""}
+    <div class="chs rol">${Object.entries(LF).map(([k,[t,fn]])=>`<button class="chip ${f===k?"on":""}" data-l="f|${k}">${t}<b>${L.filter(fn).length}</b></button>`).join("")}</div>
+    <div class="row2" style="margin-top:12px"><select class="in" id="lB" aria-label="Bairro"><option value="">Todos os bairros</option>${bs.map(([x,k])=>`<option value="${esc(x)}" ${x===b?"selected":""}>${esc(x)} (${k})</option>`).join("")}</select><select class="in" id="lCat" aria-label="Tipo"><option value="">Todos os tipos</option>${cats.map(k=>`<option value="${k}" ${k===S.lCat?"selected":""}>${LCAT[k]}</option>`).join("")}</select></div>
+    <div class="fala" style="margin-top:10px"><input class="in" id="lQ" value="${esc(S.lQ||"")}" placeholder="Procurar nome ou rua" aria-label="Procurar"><button class="chip ${S.lCel?"on":""}" style="border-radius:16px" data-l="cel">Só celular</button></div>`;
+  h+=V.length?`<div class="ld-l">${V.slice(0,n).map(cartaoLead).join("")}</div>${V.length>n?`<button class="btn sec" data-l="mais">Mostrar mais (${V.length-n})</button>`:""}`:`<div class="card vazio">${L.length?"Nada com esse filtro.":"Toque em Buscar mais leads para trazer os primeiros."}</div>`;
+  return h+`<p class="dica">Contatos do cadastro aberto do CNPJ, da Receita Federal. O telefone pode ser do contador ou estar antigo. O ano é da abertura do cadastro, não da construção.${c.em?` Última busca ${haQuanto(c.em)}.`:""}</p>`;
+}
+async function carregarLeads(){ if(S.lPronto||S.lIndo||S.lErro) return; S.lIndo=1;
+  try{ const T=await comTempo(DB.admLista("leads")); S.lCfg=T.find(x=>x.id==="_cfg")||{}; S.leads=T.filter(x=>x.id!=="_cfg"); S.lPronto=true; S.lErro=null; }catch(e){ console.error(e); S.lErro=e; }
+  S.lIndo=0; if(abaAtual9()==="leads") render(); const c=cfg9(); if(S.lPronto&&c.auto&&c.em&&Date.now()-c.em>20*36e5) buscarLeads(true); }
+const espera9 = ms => new Promise(r=>setTimeout(r,ms));
+/* uma página da busca; consultas grandes viram um pedido em segundo plano e a gente espera ficar pronto */
+async function pagina9(cat,cid,cursor){
+  if(DEMO) return DB.leadsDemo(cat,cid); const B="https://minhareceita.org/?"; let u=B+new URLSearchParams({municipio:cid,cnae_fiscal:cat,limit:"256",...(cursor?{cursor}:{})});
+  for(let i=0;i<30;i++){ const r=await comTempo(fetch(u),30000); if(r.status===409||r.status===400||r.status===410) throw Object.assign(new Error("recomecar"),{recomecar:true}); if(r.status===503||r.status===429){ await espera9(5000); continue; } if(!r.ok) throw new Error("http "+r.status);
+    const j=await r.json(); if(j.job&&!j.data){ u=B+new URLSearchParams({job:j.job}); await espera9(3000); continue; } return j; } throw new Error("tempo-esgotado"); }
+async function buscarLeads(auto){
+  if(S.lBusc) return; const c=cfg9(), cur={...c.cur}, tem=new Set(S.leads.map(l=>l.id)); S.lBusc=true; S.lMsg=""; if(abaAtual9()==="leads"&&!$(".modal")) render(); let add=0,visto=0,falha=null,fim=0;
+  const comb=c.cids.flatMap(cid=>c.cats.map(cat=>[cat,cid,cat+"_"+cid])).sort((a,b)=>(cur[a[2]]?.em||0)-(cur[b[2]]?.em||0)).slice(0,4);
+  for(const [cat,cid,k] of comb){ if(cur[k]?.fim&&Date.now()-cur[k].em<30*864e5){ fim++; continue; }
+    try{ let j; try{ j=await pagina9(cat,cid,cur[k]?.fim?"":cur[k]?.c); }catch(e){ if(!e.recomecar) throw e; j=await pagina9(cat,cid,""); }
+      const D=j.data||[], N=D.map(e=>deReceita9(e,cat)).filter(l=>l&&!tem.has(l.id)); visto+=D.length; N.forEach(l=>tem.add(l.id)); if(N.length){ await DB.admLote("leads",N); S.leads.push(...N); add+=N.length; } cur[k]={c:j.cursor||"",fim:!j.cursor||!D.length,em:Date.now()}; }catch(e){ console.warn("leads",e); falha=e; } }
+  if(!falha||visto){ S.lCfg={...c,cur,em:Date.now()}; delete S.lCfg.id; await DB.admSet("leads","_cfg",S.lCfg).catch(e=>console.warn(e)); }
+  S.lBusc=false; S.lMsg=falha&&!visto?(semPerm(falha)?"O Firebase não deixou salvar. Confira as regras.":navigator.onLine?"A base da Receita não respondeu agora. Tente de novo em alguns minutos. Se continuar, me avise.":"Sem internet para buscar."):add?`<b>${plural(add,"lead novo","leads novos")}</b> com telefone, de ${plural(visto,"cadastro lido","cadastros lidos")}.`:fim===comb.length?"Já li tudo dessas cidades e tipos. Escolha mais em ajustes.":`Nenhum telefone novo em ${plural(visto,"cadastro","cadastros")}. Toque de novo para ler a próxima parte.`;
+  if(abaAtual9()==="leads"&&!$(".modal")&&document.activeElement?.id!=="lQ") render(); else if(auto&&add) toast(`${plural(add,"lead novo","leads novos")}`); }
+const lead9 = id => S.leads.find(l=>l.id===id);
+async function gravaLead(id,d){ const l=lead9(id); if(!l) return; Object.assign(l,d,{up:Date.now()}); try{ await DB.admSet("leads",id,{...d,up:l.up}); }catch(e){ toast(msgErro(e)); } }
+function verLead(id){ const l=lead9(id); if(!l) return; const q=encodeURIComponent(endereco9(l)), op=(k,o,a)=>`<div class="chs">${Object.entries(o).map(([v,t])=>`<button class="chip ${a===v?"on":""}" data-l="${k}|${id}|${v}">${t}</button>`).join("")}</div>`;
+  folha9(`<h3>${esc(l.n)}</h3><p class="muted">${esc(endereco9(l))}</p><div class="lk9"><a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps e Street View</a><a href="https://earth.google.com/web/search/${q}" target="_blank" rel="noopener">Google Earth</a><a href="https://www.google.com/search?q=${encodeURIComponent(`${l.n} ${l.bairro||""} ${l.cid||""} whatsapp telefone`)}" target="_blank" rel="noopener">Procurar contato</a>${l.mail?`<a href="mailto:${esc(l.mail)}">E-mail</a>`:""}</div>
+    <h4>Como está a fachada?</h4>${op("suj",{suja:"Suja",media:"Mais ou menos",limpa:"Limpa"},l.suj)}<h4>Situação</h4>${op("st",LST,l.st)}
+    <label class="f"><span>WhatsApp ou telefone, com DDD</span><input class="in" id="ldTel" inputmode="tel" value="${l.tel?.length?mostraTel9(telZap9(l).d):""}"></label>${l.tel?.length>1?`<p class="dica">Outro número: ${l.tel.filter(t=>t!==telZap9(l)).map(t=>mostraTel9(t.d)).join(", ")}</p>`:""}
+    <label class="f"><span>Retornar em</span><input class="in" type="date" id="ldRet" value="${l.ret||""}"></label><label class="f"><span>Anotação</span><textarea class="in" id="ldNota" placeholder="Ex.: síndico pediu orçamento em janeiro">${esc(l.nota||"")}</textarea></label><button class="btn" data-l="salvar|${id}">Salvar</button>`); }
+async function cliqueLeads(t,e){ const [a,id,v]=t.dataset.l.split("|");
+  if(a==="f"){ S.lF=id; S.lN=20; S.lB=""; return render(); } if(a==="cel"){ S.lCel=!S.lCel; return render(); } if(a==="mais"){ S.lN=(S.lN||20)+20; const y=scrollY; render(); return scrollTo(0,y); } if(a==="buscar") return buscarLeads(); if(a==="ver") return verLead(id);
+  if(a==="zap"){ const l=lead9(id); if(l&&["novo","contatado"].includes(l.st)){ await gravaLead(id,{st:"contatado",ret:addDias(hojeISO(),4)}); setTimeout(()=>{ if(abaAtual9()==="leads"&&!$(".modal")){ const y=scrollY; render(); scrollTo(0,y); } },600); } return; }
+  if(a==="suj"||a==="st"){ await gravaLead(id,a==="suj"?{suj:v}:{st:v,...(v==="contatado"&&!lead9(id).ret?{ret:addDias(hojeISO(),4)}:{})}); t.parentElement.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b===t)); if(a==="st"&&$("#ldRet")) $("#ldRet").value=lead9(id).ret||""; S.lSujo=true; return; }
+  if(a==="salvar"){ const l=lead9(id),bruto=val("ldTel"),x=bruto?tel9(bruto):null; if(bruto&&!x) return toast("Confira o número, com DDD"); const tel=x?[x,...(l.tel||[]).filter(k=>k.d!==x.d)].sort((p,q)=>(q.d===x.d)-(p.d===x.d)):l.tel||[]; if(x&&x.t!=="cel"&&telZap9(l)?.d!==x.d) tel.forEach(k=>{ if(k!==x&&k.t==="cel") k.t="fixo"; }); await gravaLead(id,{tel,ret:val("ldRet"),nota:val("ldNota")}); $(".modal")?.remove(); toast("Salvo"); const y=scrollY; render(); return scrollTo(0,y); }
+  if(a==="novo") return void folha9(`<h3>Fachada que vi na rua</h3><p class="muted">Ela já entra com prioridade alta.</p><label class="f"><span>Nome do prédio ou empresa</span><input class="in" id="nvN"></label><label class="f"><span>Rua e número</span><input class="in" id="nvE"></label><div class="row2"><label class="f"><span>Bairro</span><input class="in" id="nvB"></label><label class="f"><span>Cidade</span><input class="in" id="nvC" value="Curitiba"></label></div><label class="f"><span>WhatsApp, se já tiver</span><input class="in" id="nvT" inputmode="tel"></label><button class="btn" data-l="criar">Adicionar</button>`);
+  if(a==="criar"){ const n=val("nvN")||val("nvE"),bt=val("nvT"),x=bt?tel9(bt):null; if(!n) return toast("Informe o nome ou o endereço"); if(bt&&!x) return toast("Confira o número, com DDD"); const l={id:"m_"+rid(12),n,end:val("nvE"),bairro:val("nvB"),cid:val("nvC"),uf:"",cat:"rua",ano:0,tel:x?[x]:[],mail:"",st:"novo",suj:"suja",em:Date.now()}; try{ await DB.admLote("leads",[l]); }catch(er){ return toast(msgErro(er)); } S.leads.push(l); $(".modal")?.remove(); S.lF="novos"; toast("Adicionado"); return render(); }
+  if(a==="cfg"){ const c=cfg9(),g=(o,s,k)=>`<div class="chs">${Object.entries(o).map(([v,t])=>`<button class="chip ${s.includes(v)?"on":""}" data-l="tog" data-k="${k}" data-v="${v}">${t}</button>`).join("")}</div>`; return void folha9(`<h3>Ajustes da busca</h3><h4>O que procurar</h4>${g(LCAT,c.cats,"cats")}<h4>Cidades</h4>${g(LCID,c.cids,"cids")}<label class="f"><span>Bairros preferidos, separados por vírgula</span><input class="in" id="cfB" value="${esc(c.bairros)}" placeholder="Ex.: Batel, Água Verde"></label><div class="checks" style="margin-top:14px"><label><input type="checkbox" id="cfA" ${c.auto?"checked":""}>Buscar mais sozinho, uma vez por dia, ao abrir os leads</label></div><label class="f"><span>Mensagem do WhatsApp</span><textarea class="in" id="cfM" style="min-height:150px">${esc(c.msg)}</textarea></label><p class="dica">{eu} vira o seu nome, {nome} o do prédio e {bairro} o bairro.</p><button class="btn" data-l="salvarCfg">Salvar</button>`); }
+  if(a==="tog") return t.classList.toggle("on");
+  if(a==="salvarCfg"){ const p=k=>[...document.querySelectorAll(`[data-k="${k}"].on`)].map(b=>b.dataset.v); if(!p("cats").length||!p("cids").length) return toast("Escolha pelo menos um tipo e uma cidade"); S.lCfg={...cfg9(),cats:p("cats"),cids:p("cids"),bairros:val("cfB"),auto:$("#cfA").checked,msg:val("cfM")||MSG9}; delete S.lCfg.id; try{ await DB.admSet("leads","_cfg",S.lCfg); toast("Ajustes salvos"); }catch(er){ toast(msgErro(er)); } $(".modal")?.remove(); return render(); }
+}
+async function cliqueQuimica(t){ const [a,b]=t.dataset.q.split("|"),q=S.q;
+  if(a==="regras"){ try{ await navigator.clipboard.writeText(REGRAS9); toast("Trecho copiado"); }catch{ toast("Selecione o texto e copie"); } return; }
+  if(a==="tentar"){ S.qErro=S.lErro=null; S.qPronto=S.lPronto=false; return render(); }
+  if(a==="aba"){ S.qAba=b; render(); return scrollTo(0,0); } if(a==="colar") return importar9(val("qCola"));
+  if(a==="ler"){ const x=val("qTxt"); if(!x) return toast("Escreva o que vai limpar"); ler9(x); S.qOk={}; render(); $("#qRes")?.scrollIntoView({behavior:"smooth",block:"start"}); return; }
+  if(a==="ok"){ S.qOk[b]=!S.qOk[b]; t.classList.toggle("ok",S.qOk[b]); return; }
+  const y=scrollY, de=()=>{ S.qOk={}; render(); scrollTo(0,y); };
+  if(a==="sup"||a==="suj"){ q[a]=b; Object.assign(q,padrao9(q.sup,q.suj)); return de(); } if(a==="modo"){ q.modo=b; if(b==="pronto"&&q.un==="kg"){ q.un="l"; q.qt=50; } return de(); }
+  if(a==="un"){ if(b==="kg") q.modo="novo"; q.un=b; return de(); } if(a==="soltar"){ S.qUsa=null; return de(); } if(a==="pdf") return pdf9();
+  if(a==="salvar"){ const m=folha9(`<h3>Salvar receita</h3><label class="f"><span>Nome</span><input class="in" id="sqN" value="${esc(SUP9[q.sup].n)}, força ${q.f}%"></label><button class="btn" data-q="gravar">Salvar</button>`); m.querySelector("input").focus(); return; }
+  if(a==="gravar"){ const B=baseAtual9(), r={nome:val("sqN")||SUP9[q.sup].n,q:{...q},base:{nome:B.nome||"",itens:B.itens,passos:B.passos||[],precoAcido:B.precoAcido||0},status:"Piloto",data:hojeISO(),autor:S.perfil.nome||"",criadoEm:Date.now()},id="r_"+rid(14); try{ await DB.admSet("quimica",id,r); }catch(e){ return toast(msgErro(e)); } S.qRec.unshift({id,...r}); $(".modal")?.remove(); toast("Receita salva"); return render(); }
+  const r=S.qRec.find(x=>x.id===b);
+  if(a==="abrir"){ S.q={...q0(),...r.q}; S.qUsa={...r.base,nome:r.nome}; S.qAba="criar"; S.qOk={}; render(); return scrollTo(0,0); }
+  if(a==="teste") return void folha9(`<h3>Resultado do teste</h3><p class="muted">${esc(r.nome)}</p><h4>Situação</h4><div class="chs">${["Piloto","Aprovada","Reprovada"].map(x=>`<button class="chip ${r.status===x?"on":""}" data-q="stt|${x}">${x}</button>`).join("")}</div><label class="f"><span>pH medido na calda</span><input class="in" id="tsP" inputmode="decimal" value="${esc(r.phMed||"")}"></label><label class="f"><span>O que aconteceu</span><textarea class="in" id="tsN" placeholder="Ex.: límpida, espuma desceu em 2 min, limpou bem">${esc(r.nota||"")}</textarea></label><button class="btn" data-q="salvarTeste|${r.id}">Salvar</button>`);
+  if(a==="stt"){ t.parentElement.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===t)); return; }
+  if(a==="salvarTeste"){ const d={status:$('.modal .chip.on')?.textContent||"Piloto",phMed:val("tsP"),nota:val("tsN")}; try{ await DB.admSet("quimica",b,d); }catch(e){ return toast(msgErro(e)); } Object.assign(r,d); $(".modal")?.remove(); toast("Teste anotado"); return render(); }
+  if(a==="apagar"){ if(!await confirma("Apagar esta receita?",{texto:r.nome,ok:"Apagar",perigo:true,ic:"lixo"})) return; try{ await DB.admDel("quimica",b); }catch(e){ return toast(msgErro(e)); } S.qRec=S.qRec.filter(x=>x.id!==b); return render(); }
+  if(a==="salvarBase"){ const it=S.qBase.itens.map((i,k)=>({...i,g:n9(document.querySelector(`[data-eg="${k}"]`).value),preco:n9(document.querySelector(`[data-ep="${k}"]`).value)})); if(it.some(i=>!(i.g>0))) return toast("Todo ingrediente precisa de quantidade"); const d={itens:it,precoAcido:n9(val("ePa")),em:Date.now(),por:S.perfil.nome||""}; if(!await confirma("Salvar a base?",{texto:"As próximas receitas passam a usar estes números.",ok:"Salvar"})) return; try{ await DB.admSet("quimica","base",d); }catch(e){ return toast(msgErro(e)); } Object.assign(S.qBase,d); toast("Base salva"); return render(); }
+}
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-q],[data-l]"); if(S.lSujo&&!$(".modal")&&abaAtual9()==="leads"){ S.lSujo=false; const y=scrollY; render(); scrollTo(0,y); return; } if(!t||S.perfil?.papel!=="admin"||t.disabled) return; const p=t.dataset.q?cliqueQuimica(t):cliqueLeads(t,e); p?.catch?.(er=>{ console.error(er); toast(msgErro(er)); }); });
+document.addEventListener("input",e=>{ const i=e.target,k=i.dataset?.qr;
+  if(k){ S.q[k]=Number(i.value); if(k==="pH"&&S.q.pH>10.5) S.q.pH=0; $("#v_"+k).textContent=k==="f"?S.q.f+"%":k==="d"?"1:"+S.q.d:k==="pH"?(S.q.pH?fmtNum(S.q.pH):"sem ajuste"):S.q.lm.toLocaleString("pt-BR")+" L/m²"; S.qOk={}; $("#qRes").innerHTML=resultado9(); }
+  if(i.id==="qQt"){ S.q.qt=n9(i.value); S.qOk={}; $("#qRes").innerHTML=resultado9(); }
+  if(i.id==="lQ"){ clearTimeout(window._lq); window._lq=setTimeout(()=>{ S.lQ=i.value; const c=i.selectionStart; render(); const x=$("#lQ"); if(x){ x.focus(); try{ x.setSelectionRange(c,c); }catch{} } },350); } });
+document.addEventListener("change",async e=>{ const i=e.target; if(i.id==="lB"){ S.lB=i.value; S.lN=20; render(); } if(i.id==="lCat"){ S.lCat=i.value; S.lN=20; render(); } if(i.id==="qArq"&&i.files[0]) importar9(await i.files[0].text()); });
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.id==="qTxt"){ e.preventDefault(); $('[data-q="ler"]')?.click(); } });
 
 /* =========================================================
    INÍCIO
