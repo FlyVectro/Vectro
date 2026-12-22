@@ -946,6 +946,14 @@ html,body{background:var(--preto);font-family:"DM Sans",system-ui,-apple-system,
 
 .jg-t{margin-bottom:10px!important}.jg-t img{height:25px;width:auto;margin-right:auto;display:block;filter:brightness(1.35)}.jg-m{padding-top:160px}
 .jg-a{margin-top:22px!important;border-top:1px solid var(--fio)}.jg-a .ps-ic{background:#FFE311!important;color:#1D1D16!important}
+/* menu */
+.mn-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:24px}.mn-b{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:152px;padding:17px;border:0;border-radius:18px;background:var(--preto2);color:var(--branco);text-align:left;cursor:pointer}.mn-b i,.mn-l>i{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:var(--preto3);color:#FFE311;font-style:normal;font-weight:500;font-size:17px}.mn-b .ic,.mn-l>i .ic{width:21px;height:21px}.mn-b b{margin-top:auto;padding-top:16px;font-size:18px;font-weight:500;letter-spacing:-.01em}.mn-b small{margin-top:3px;font-size:14px;line-height:1.35;color:var(--apoio)}.mn-b em{position:absolute;right:15px;top:15px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#FFE311;color:#1D1D16;font-style:normal;font-size:14px;font-weight:600;line-height:24px;text-align:center}
+.mn-t{margin-top:36px}.mn-t h2{font-size:22px;font-weight:500;letter-spacing:-.02em}.mn-o{margin-top:4px;color:var(--apoio)}.mn-s{margin-top:12px}.mn-c{margin-top:12px;padding:0 17px;border-radius:18px;background:var(--preto2)}.mn-c.so{margin-top:10px}
+.mn-l{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:13px 0;border:0;background:none;color:var(--branco);text-align:left;cursor:pointer}.mn-l+.mn-l::before{content:"";position:absolute;left:56px;right:-17px;top:0;height:1px;background:var(--fio)}.mn-l>span{flex:1;min-width:0}.mn-l b{display:block;font-size:16.5px;font-weight:500}.mn-l small{display:block;margin-top:1px;font-size:14px;line-height:1.35;color:var(--apoio);overflow-wrap:anywhere}.mn-l>.ic{flex:none;width:18px;height:18px;color:var(--apoio)}.mn-u{cursor:default}.mn-u>i{border-radius:50%;background:#FFE311;color:#1D1D16}.mn-u .btn{width:auto;min-height:44px;margin:0;padding:0 18px;flex:none;font-size:15px}.mn-l:active:not(.mn-u),.mn-b:active{opacity:.7}
+.mn-v{margin-top:12px;gap:8px}.mn-ver{margin:22px 0 0;text-align:center;font-size:13.5px;color:var(--apoio)}
+.vc-b{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 20px;background:#FFE311;color:#1D1D16;font-size:14.5px;font-weight:500}.vc-b button{min-height:36px;padding:0 14px;border:0;border-radius:10px;background:#1D1D16;color:#F1EDE4;font-size:14px;font-weight:600;cursor:pointer}.vc-b+.topo{padding-top:0}
+@media(min-width:960px){.mn-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mn-b b{margin-top:16px!important;padding-top:0!important}a.mn-l{text-decoration:none}
 </style>
 </head>
 <body>
@@ -1086,6 +1094,7 @@ const ICONES = {
   frasco:'<path d="M9 3h6M10 3v6L4.800 18.200A1.900 1.900 0 0 0 6.500 21h11a1.900 1.900 0 0 0 1.700-2.800L14 9V3"/><path d="M7.500 15h9"/>',
   alvo:'<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/>',
   qr:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM20 14v2.500M14 20h2.500M19.500 19.500h.5"/>',
+  menu:'<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>',
   grafico:'<path d="M5 20v-7M12 20V4M19 20v-11"/>',
   rota:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/>'
 };
@@ -2035,6 +2044,7 @@ function relatorioHTML(){
    ========================================================= */
 function topo(rotulo, direita=""){
   return `${DEMO?`<div class="demo-bar">Demonstração, com dados de exemplo</div>`:""}
+  ${S.verComo?`<div class="vc-b"><span>Vendo como pilota</span><button data-act="verComo" data-k="admin">Voltar para administração</button></div>`:""}
   <div class="topo"><div class="topo-in">
     <img class="logo" src="${IMG.WM_BEGE}" alt="Vectro">
     <div class="sub">${rotulo}</div>
@@ -2042,6 +2052,7 @@ function topo(rotulo, direita=""){
   </div></div>`;
 }
 const barra = (itens, atual, attr) => `<nav class="bnav no-print" style="--n:${itens.length};--i:${Math.max(0,itens.findIndex(x=>x[0]===atual))}"><u></u>${itens.map(([k,n,ic,b])=>`<button class="${k===atual?"on":""}" data-${attr}="${k}" ${k===atual?'aria-current="page"':""}>${icon(ic)}<span>${n}</span>${b?`<b>${b}</b>`:""}</button>`).join("")}</nav>`;
+const rotVolta9 = () => ({menu:"Menu",numeros:"Números"})[S.volta9]||"Obras";
 const ehSindico = () => S.perfil?.papel==="sindico";
 const rotuloEquipe = () => !S.perfil?"Equipe":S.perfil.papel==="admin"?"Administração":ehSindico()?"Síndico":"Pilotagem";
 
@@ -2094,7 +2105,7 @@ function telaPendente(){
 function telaSindicoHome(){
   const nome=(S.perfil.nome||"").split(" ")[0];
   const h=new Date().getHours(), saud=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";
-  let html = topo("Síndico",`<button class="icon-btn" data-act="sair">Sair</button>`)+`<div class="wrap">
+  let html = topo("Síndico")+`<div class="wrap com-bnav">
     <section class="cab sd-hero rv">
       <div class="cab-deco" aria-hidden="true"></div>
       <h1>${saud}, ${esc(nome)}.</h1>
@@ -2113,14 +2124,15 @@ function telaSindicoHome(){
         <div class="sd-cta">Abrir relatório completo <span>›</span></div>
       </div>`; }).join("");
   }
-  return html+`<div class="rodape"><img src="${IMG.WM_BEGE}" alt="Vectro"><div>Limpeza de fachada com drone</div></div></div>`;
+  return html+`<div class="rodape"><img src="${IMG.WM_BEGE}" alt="Vectro"><div>Limpeza de fachada com drone</div></div></div>`+barraS9();
 }
 function telaLista(){
   if(ehSindico()) return telaSindicoHome();
-  const adm=S.perfil.papel==="admin", abaL=adm?(S.form.abaLista||"obras"):"obras";
+  const adm=S.perfil.papel==="admin", abaL=adm?(S.form.abaLista||"obras"):S.form.abaLista==="menu"?"menu":"obras";
   const h0=new Date().getHours(), saud=h0>4&&h0<12?"Bom dia":h0>11&&h0<18?"Boa tarde":"Boa noite";
-  let h = topo(rotuloEquipe(),`<button class="icon-btn" data-act="sair">Sair</button>`)+`<div class="wrap ${adm?"com-bnav":""}">`;
-  const nav=adm?barra([["obras","Obras","predio"],["numeros","Números","grafico"],["quimica","Química","frasco"],["leads","Leads","alvo",S.lPronto?S.leads.filter(vence9).length:0],["equipe","Pessoas","pessoas",S.pend||0]],abaL,"abal"):"";
+  let h = topo(rotuloEquipe(),abaL==="equipe"?`<button class="icon-btn" data-abal="menu">${icon("volta")}Menu</button>`:"")+`<div class="wrap com-bnav">`;
+  const lv=S.lPronto?S.leads.filter(vence9).length:0, nav=barra(adm?[["obras","Obras","predio"],["numeros","Números","grafico"],["quimica","Química","frasco"],["leads","Leads","alvo",lv],["menu","Menu","menu",S.pend||0]]:[["obras","Obras","predio"],["menu","Menu","menu"]],abaL==="equipe"?"menu":abaL,"abal");
+  if(abaL==="menu") return h+telaMenu()+`</div>`+nav;
   if(["quimica","leads","numeros"].includes(abaL)) return h.replace('<div class="wrap ','<div class="wrap larga ')+(abaL==="quimica"?telaQuimica():abaL==="leads"?telaLeads():telaNumeros())+`</div>`+nav;
   if(abaL==="equipe") return h+`${capa9("Pessoas","Equipe e síndicos")}<div id="usuarios"><div class="card vazio">Carregando…</div></div></div>`+nav;
   const feitas=S.obras.filter(o=>o.status==="concluida"), o=homeObra();
@@ -2256,7 +2268,7 @@ function homeTrocar(id){
 function homeFace(id){ S.hmFace=id; document.querySelectorAll(".hm-f").forEach(b=>b.setAttribute("aria-pressed",b.dataset.fsel===id)); $("#hmFace").innerHTML=homeFaceTxt(homeObra()); girarPara(id); }
 /* atalho da página inicial: abre a obra já na tela certa */
 async function homeAcao(t){
-  const d=t.dataset;
+  const d=t.dataset; S.volta9=S.form.abaLista==="menu"?"menu":null;
   if(d.hact==="ligarClima"){
     if(!await confirma("Ver vento e chuva?",{texto:"A previsão é gratuita e vem do MET Norway, o instituto de meteorologia da Noruega. O app envia a cidade da obra, e o serviço registra o IP do aparelho. Ao ligar, você aceita os termos dele.",ok:"Aceitar e ligar",nao:"Agora não",ic:"sol",extra:`<p style="margin-top:10px;font-size:15px"><a href="https://docs.api.met.no/doc/TermsOfService" target="_blank" rel="noopener">Ler os termos de uso (em inglês)</a></p>`})) return;
     LS.set("hm_clima","1"); homeAgenda(); return carregarClima(homeObra());
@@ -2709,10 +2721,10 @@ function entregarPDF(blob,nome){
 window.addEventListener("afterprint",()=>{ document.body.classList.remove("print-doc","print-rel"); });
 
 function telaObra(){
-  if(ehSindico()) return topo("Síndico",`<button class="icon-btn" data-act="voltar">${icon("volta")}Início</button><button class="icon-btn" data-act="relatorioPDF">${icon("pdf")} PDF</button>`)+`<div class="wrap pg-sindico">${paginaSindico()}</div>`;
+  if(ehSindico()) return topo("Síndico",`<button class="icon-btn" data-act="voltar">${icon("volta")}Início</button><button class="icon-btn" data-act="relatorioPDF">${icon("pdf")} PDF</button>`)+`<div class="wrap pg-sindico com-bnav">${paginaSindico()}</div>`+barraS9();
   const adm=S.perfil.papel==="admin";
   const abas=[["op","Hoje","drone"],["painel","Cliente","pessoas"],...(adm?[["links","QR Code","qr"],["config","Ajustes","ajustes"]]:[])];
-  let h = topo(rotuloEquipe(),`<button class="icon-btn" data-act="voltar">${icon("volta")}Obras</button>`)+`<div class="wrap com-bnav ${S.aba==="painel"?"pg-sindico":S.aba==="moradores"?"pg-moradores":""}">`;
+  let h = topo(rotuloEquipe(),`<button class="icon-btn" data-act="voltar">${icon("volta")}${rotVolta9()}</button>`)+`<div class="wrap com-bnav ${S.aba==="painel"?"pg-sindico":S.aba==="moradores"?"pg-moradores":""}">`;
   if(S.acao) return h+telaAcao()+`</div>`;
   if(S.aba==="op") h+=capa9(esc(S.obra.nome),esc(S.obra.endereco||""),calcular(S.obra,S.registros).pct); if(S.aba==="links") h+=capa9("QR Code",`Folha do elevador e links, ${esc(S.obra.nome)}`); if(S.aba==="config") h+=capa9("Ajustes",esc(S.obra.nome));
   if(S.aba==="op") h+=telaOperacao();
@@ -2745,13 +2757,13 @@ function render(){
   catch(e){ console.error(e); telaErro(e, S.tela==="obra"&&S.obra?S.obra.id:null); }
 }
 function renderInterno(){
-  const app=$("#app");
+  const app=$("#app"); if(S.sinMenu&&!podeMenuS9()) S.sinMenu=false; if(S.sinMenu){ app.innerHTML=telaMenuS9(); return; }
   if(S.modo!=="equipe"){
     if(!S.obra){ app.innerHTML=topo("Acompanhamento")+`<div class="wrap center-screen" style="text-align:center"><h2>Link inválido</h2><p class="muted" style="margin-top:8px">Este link de obra não existe ou foi desativado. Fale com a administração do condomínio.</p></div>`; return; }
     document.title=`${S.obra.nome} · Vectro`;
     const sind=S.modo==="sindico";
     const dir = sind ? `<button class="icon-btn" data-act="relatorioPDF">${icon("pdf")} PDF</button>` : `<button class="icon-btn" data-act="compartilhar">Compartilhar</button>`;
-    app.innerHTML=topo(sind?"Relatório":"Moradores",dir)+`<div class="wrap ${sind?"pg-sindico":"pg-moradores"}">${sind?paginaSindico():paginaMoradores()}</div>`;
+    app.innerHTML=topo(sind?"Relatório":"Moradores",dir)+`<div class="wrap ${sind?"pg-sindico com-bnav":"pg-moradores"}">${sind?paginaSindico():paginaMoradores()}</div>${sind?barraS9():""}`;
     posRender();
     if(!sind) setTimeout(()=>{ const max=Math.max(0,...S.comunicados.map(c=>c.criadoEm||0)); if(max) LS.set(`vistos_${S.obra.id}`,String(max)); },4000);
     return;
@@ -2760,7 +2772,7 @@ function renderInterno(){
   if(!S.perfil || !S.perfil.aprovado){ app.innerHTML=telaPendente(); return; }
   if(S.tela!=="lista"||(S.form.abaLista||"obras")!=="obras") S.hmGiro=null;
   if(S.tela==="lista"){ app.innerHTML=telaLista(); if(!ehSindico()){ document.querySelectorAll(".rv").forEach(x=>x.classList.add("vis","ja")); homeLigar(); } if(S.form.abaLista==="equipe") carregarUsuarios(); if(abaAtual9()==="quimica") carregarQuimica(); if(abaAtual9()==="leads") carregarLeads(); if(abaAtual9()==="numeros"){ tickRelogios(); clearInterval(relogio); relogio=setInterval(tickRelogios,20000); } if(ehSindico()){ S.animou=false; animar(); } return; }
-  if(S.tela==="nova"){ setTimeout(()=>{ ligar3D(); previa3D(); },0); app.innerHTML=topo(rotuloEquipe(),`<button class="icon-btn" data-act="voltar">${icon("volta")}Obras</button>`)+`<div class="wrap">${capa9("Nova obra","Preencha o que já souber")}${formConfig(null)}</div>`; return; }
+  if(S.tela==="nova"){ setTimeout(()=>{ ligar3D(); previa3D(); },0); app.innerHTML=topo(rotuloEquipe(),`<button class="icon-btn" data-act="voltar">${icon("volta")}${rotVolta9()}</button>`)+`<div class="wrap">${capa9("Nova obra","Preencha o que já souber")}${formConfig(null)}</div>`; return; }
   if(S.tela==="obra"){ app.innerHTML=telaObra(); posRender(); }
 }
 
@@ -2854,7 +2866,7 @@ function telaErro(e, idTentar){
     : m.includes("permission") ? "Sem permissão para ler os dados. Confira se as regras do Firestore foram publicadas."
     : m.includes("unavailable")||m.includes("network")||m.includes("offline") ? "Sem conexão com o servidor. Confira a internet."
     : "Algo deu errado ao abrir.";
-  $("#app").innerHTML = topo(S.modo==="equipe"?rotuloEquipe():"Vectro", S.modo==="equipe"&&S.user?`<button class="icon-btn" data-act="voltar">${icon("volta")}Obras</button>`:"") + `<div class="wrap center-screen" style="text-align:center">
+  $("#app").innerHTML = topo(S.modo==="equipe"?rotuloEquipe():"Vectro", S.modo==="equipe"&&S.user?`<button class="icon-btn" data-act="voltar">${icon("volta")}${rotVolta9()}</button>`:"") + `<div class="wrap center-screen" style="text-align:center">
     <div class="spin" style="animation:none;width:52px;height:54px"></div>
     <h2 style="margin-top:8px">Não foi possível abrir</h2>
     <p class="muted" style="margin-top:8px">${esc(motivo)}</p>
@@ -2897,7 +2909,7 @@ async function carregarUsuarios(){
     + g("Com acesso",ativos,u=>`<div class="card pe">${nm(u)}${vinc(u)}${ac(u)}</div>`)
     + g("Bloqueadas",bloq,u=>`<div class="card pe">${nm(u)}<div class="u-acoes"><button data-liberar="${u.id}">Liberar de novo</button></div></div>`) || `<div class="card vazio">Ninguém ainda.</div>`;
   el.querySelectorAll(".rv").forEach(x=>x.classList.add("vis"));
-  const bn=$(".bnav [data-abal=equipe]"); if(bn){ bn.querySelector("b")?.remove(); if(pend.length) bn.insertAdjacentHTML("beforeend",`<b>${pend.length}</b>`); }
+  const bn=$(".bnav [data-abal=menu]"); if(bn){ bn.querySelector("b")?.remove(); if(pend.length) bn.insertAdjacentHTML("beforeend",`<b>${pend.length}</b>`); }
 }
 
 /* =========================================================
@@ -2928,13 +2940,15 @@ async function acao(nome, el){
         await DB.resetSenha(val("lemail")); toast("Enviamos um link para o seu e-mail"); break;
       case "alternarCad": { const em=val("lemail"); S.form.cadastro=!S.form.cadastro; render(); if($("#lemail")) $("#lemail").value=em; break; }
       case "verSenha": { const i=$("#lsenha"); i.type=i.type==="password"?"text":"password"; el.classList.toggle("on"); break; }
-      case "sair": await DB.sair(); S.qPronto=S.lPronto=false; S.qBase=S.qUsa=S.lCfg=null; S.qRec=[]; S.qTes=[]; S.qForm=S.qUsaId=S.lA=null; S.lMsg=""; S.leads=[]; S.form={}; break;
+      case "sair": S.verComo=S.sinMenu=false; await DB.sair(); S.qPronto=S.lPronto=false; S.qBase=S.qUsa=S.lCfg=null; S.qRec=[]; S.qTes=[]; S.qForm=S.qUsaId=S.lA=null; S.lMsg=""; S.leads=[]; S.form={}; break;
       case "recarregar": location.reload(); break;
-      case "voltar": S.tela="lista"; S.obra=null; S.acao=null; S.form={abaLista:S.form.abaLista}; try{ await comTempo(carregarLista()); }catch(e){ console.error(e); } render(); scrollTo(0,0); break;
-      case "novaObra": S.tela="nova"; S.form={}; render(); break;
+      case "voltar": S.tela="lista"; S.obra=null; S.acao=null; S.form={abaLista:S.volta9||S.form.abaLista}; S.volta9=null; try{ await comTempo(carregarLista()); }catch(e){ console.error(e); } render(); scrollTo(0,0); break;
+      case "novaObra": S.volta9=S.form.abaLista==="menu"?"menu":null; S.tela="nova"; S.form={}; render(); break;
       case "atualizar": await recarregar(true); break;
       case "auto3d": R3.auto=!R3.auto; el.classList.toggle("on",R3.auto); R3.ult=0; break;
       case "jogar": abrirJogo9(); break;
+      case "mnIr": await irSecao9(el.dataset.p,el.dataset.ho); break;
+      case "verComo": { const p=el.dataset.k==="piloto"; if(p&&S.perfil.papel!=="admin"||!p&&!S.verComo) break; S.verComo=p; S.perfil={...S.perfil,papel:p?"piloto":"admin"}; S.tela="lista"; S.obra=null; S.acao=null; S.volta9=null; S.form={abaLista:p?"obras":"menu"}; render(); scrollTo(0,0); break; }
       case "rkAba": S.rkA=el.dataset.k; pintaRank9(); break;
       case "rkRegras": await navigator.clipboard.writeText(REGRAK9); toast("Trecho copiado"); break;
       case "rkDel": if(await confirma("Tirar do ranking?",{ok:"Tirar"})){ await DB.rankDel(el.dataset.k); await carregarRank9(true); toast("Removido"); } break;
@@ -3153,12 +3167,13 @@ function abrirFoto({src, titulo, sub, texto, onDel}){
 
 document.addEventListener("click", e=>{ clique(e).catch(err=>{ console.error(err); toast(msgErro(err)); }); });
 async function clique(e){
-  const t=e.target.closest("[data-n],[data-hobra],[data-hdia],[data-hact],[data-hper],[data-hbar],[data-mudapapel],[data-papel],[data-vinc],[data-cor],[data-sac],[data-fsel],[data-gb],[data-cv],[data-act],[data-aba],[data-abal],[data-abrir],[data-seg] button,[data-filtro],[data-oc],[data-foto],[data-tpl],[data-edreg],[data-delreg],[data-delcom],[data-delcrono],[data-liberar],[data-bloq],[data-copiar],.modal");
+  const t=e.target.closest("[data-sin],[data-n],[data-hobra],[data-hdia],[data-hact],[data-hper],[data-hbar],[data-mudapapel],[data-papel],[data-vinc],[data-cor],[data-sac],[data-fsel],[data-gb],[data-cv],[data-act],[data-aba],[data-abal],[data-abrir],[data-seg] button,[data-filtro],[data-oc],[data-foto],[data-tpl],[data-edreg],[data-delreg],[data-delcom],[data-delcrono],[data-liberar],[data-bloq],[data-copiar],.modal");
   if(!t) return;
   const d=t.dataset;
   if(t.classList.contains("modal")){ if(e.target.closest(".x")||e.target===t) t.remove(); return; }
   if(d.hobra) return homeTrocar(d.hobra);
   if(d.hdia){ S.hmDia=d.hdia; return homeAgenda(); }
+  if(d.sin){ const m=d.sin==="menu"; if(m===!!S.sinMenu&&m) return; S.sinMenu=m; S.animou=true; render(); scrollTo(0,0); return; }
   if(d.n){ return cliqueN9(d.n); }
   if(d.hper){ S.hmPer=Number(d.hper); S.hmBar=null; return homeProducao(); }
   if(d.hbar){ S.hmBar=S.hmBar===d.hbar?null:d.hbar; return homeProducao(); }
@@ -3186,6 +3201,7 @@ async function clique(e){
   if(d.abal){ S.form.abaLista=d.abal; render(); scrollTo(0,0); return; }
   if(d.tpl){ if(val("tplT")!==S._autoT||val("tplM")!==S._autoM) S.form.tplTxt={...(S.form.tplTxt||{}), [S.tpl]:{t:val("tplT"),m:val("tplM")}}; if($("#avData")) atualizarCamposAviso(); S.tpl=d.tpl; render(); return; }
   if(d.abrir){
+    if(S.tela==="lista") S.volta9=S.form.abaLista&&S.form.abaLista!=="obras"?S.form.abaLista:null;
     try{
       await abrirObra9(d.abrir);
       S.tela="obra"; S.aba="op"; S.acao=null; S.form={}; S.animou=false; S.faceSel=null;
@@ -3703,6 +3719,51 @@ function rankHTML9(){
   const i=R.findIndex(r=>r.eu), V=R.slice(0,10).map((r,k)=>[r,k]); if(i>=10) V.push([R[i],i]);
   return `<div class="sub9">${[["todos","Geral"],["predio",meu==="equipe"?"Equipe":"Seu prédio"],["predios","Prédios"]].map(([k,t])=>`<button class="${ab===k?"on":""}" data-act="rkAba" data-k="${k}">${t}</button>`).join("")}</div>${V.length?`<ol class="rk9">${V.map(([r,k])=>`<li class="${r.eu?"eu":""}"><i>${k+1}</i><span><b>${esc(r.t)}</b><small>${esc(r.s)}</small></span><em>${fmtNum(r.p)}</em>${adm&&r.id?`<button class="del" data-act="rkDel" data-k="${esc(r.id)}" aria-label="Tirar do ranking">${icon("lixo")}</button>`:""}</li>`).join("")}</ol>${ab==="predios"?`<p class="dica">Soma dos 5 melhores jogadores de cada prédio.</p>`:""}`:`<p class="dica">${ab==="predios"?"Nenhum prédio jogou ainda.":`${meu==="equipe"?"Ninguém da equipe":"Ninguém do seu prédio"} jogou ainda. Comece você.`}</p>`}`; }
 function pintaRank9(){ document.querySelectorAll(".rk-c").forEach(e=>e.innerHTML=rankHTML9()); }
+/* =========================================================
+   MENU: uma página que leva a tudo
+   ========================================================= */
+const VERSAO9="22/12/2026, com Menu";
+function menuObra9(){ const L=S.obras; return L.find(o=>o.id===S.mnObra)||homeObra()||L[0]||null; }
+const linhaMn9=(at,ic,t,d,ex="")=>`<button class="mn-l" ${at}><i>${icon(ic)}</i><span><b>${t}</b><small>${d}</small></span>${ex||icon("seta")}</button>`;
+function telaMenu(){
+  const adm=S.perfil.papel==="admin", o=menuObra9(), h=hojeISO(), m30=S.obras.reduce((s,x)=>s+(x._regs||[]).filter(r=>r.data>addDias(h,-30)&&r.data<=h).reduce((a,r)=>a+(Number(r.m2)||0),0),0);
+  const bloco=(a,ic,t,d,n)=>`<button class="mn-b" data-abal="${a}"><i>${icon(ic)}</i>${n?`<em>${n}</em>`:""}<b>${t}</b><small>${d}</small></button>`, ir=(a,x)=>`data-hact="${a}" data-ho="${o.id}" ${x}`;
+  let x=capa9("Menu","Tudo do app em um lugar só");
+  if(adm){ const ct=S.lPronto?S.leads.filter(l=>etapa9(l)==="confirmado").length:0; x+=`<div class="mn-g">${bloco("numeros","grafico","Números",m30?`${fmtNum(Math.round(m30))} m² nos últimos 30 dias`:"Metros, horas e ritmo")}${bloco("leads","alvo","Leads",ct?`${ct} para contatar`:"Empresas para visitar e contatar")}${bloco("quimica","frasco","Química","Receitas, quantidades e testes")}${bloco("equipe","pessoas","Pessoas",S.pend?`${plural(S.pend,"pessoa espera","pessoas esperam")} liberação`:"Pilotos, síndicos e sócios",S.pend||0)}</div>`; }
+  if(o){ x+=`<div class="mn-t"><h2>Obra</h2></div>${S.obras.length>1?`<select class="in mn-s" id="mnObra" aria-label="Escolher a obra">${S.obras.map(z=>`<option value="${z.id}" ${z.id===o.id?"selected":""}>${esc(z.nome)}</option>`).join("")}</select>`:`<p class="mn-o">${esc(o.nome)}</p>`}
+    <div class="mn-c">${linhaMn9(ir("irAba",'data-ab="op"'),"drone","Trabalho de hoje","Começar, pausar e encerrar a jornada")}${linhaMn9(ir("abrirAcao",'data-a="crono"'),"cal","Agenda","Dias e fachadas planejados")}${linhaMn9(ir("abrirAcao",'data-a="foto"'),"camera","Foto","Antes, depois e serviço")}${linhaMn9(ir("abrirAcao",'data-a="oc"'),"alerta","Ocorrência","Rachadura, infiltração, só o síndico vê")}${linhaMn9(ir("abrirAcao",'data-a="manual"'),"clip","Lançar dia","Registrar um dia que ficou de fora")}${adm?linhaMn9(ir("irAba",'data-ab="config"'),"ajustes","Ajustes da obra","Dados, áreas e prédio 3D"):""}</div>
+    <div class="mn-t"><h2>Cliente</h2></div><div class="mn-c">${adm?linhaMn9(ir("irAba",'data-ab="links"'),"qr","QR Code do elevador","Folha para imprimir e links"):""}${linhaMn9(ir("irAba",'data-ab="painel"'),"clip","Página do síndico","Veja como ele vê")}${linhaMn9(ir("irAba",'data-ab="moradores"'),"pessoas","Página dos moradores","O que abre no QR Code")}${linhaMn9(ir("abrirAcao",'data-a="com"'),"mega","Escrever no mural","Moradores e síndico leem")}${linhaMn9(ir("abrirAcao",'data-a="aviso"'),"sino","Aviso do dia","Janelas fechadas e orientações")}</div>`; }
+  if(adm) x+=`<div class="mn-c so">${linhaMn9('data-act="novaObra"',"mais","Nova obra","Cadastrar outro prédio")}</div>`;
+  if(V3D.ok()){ const r=recJ9(); x+=`<div class="mn-t"><h2>Pausa</h2></div><div class="mn-c">${linhaMn9('data-act="jogar"',"play","Take a Time",r.p?`Seu recorde: ${fmtNum(r.p)} pontos, nível ${r.f}`:"O jogo do drone, com ranking")}</div>`; }
+  if(adm||S.verComo) x+=`<div class="mn-t"><h2>Ver o app como</h2></div><div class="seg mn-v" style="grid-template-columns:1fr 1fr"><button type="button" class="${S.verComo?"":"on"}" data-act="verComo" data-k="admin">Administração</button><button type="button" class="${S.verComo?"on":""}" data-act="verComo" data-k="piloto">Pilota</button></div>`;
+  const mail=S.user?.email||S.perfil.email||"", nome=S.perfil.nome||mail;
+  return x+`<div class="mn-t"><h2>Conta</h2></div><div class="mn-c"><div class="mn-l mn-u"><i>${esc((nome||"V")[0].toUpperCase())}</i><span><b>${esc(nome)}</b><small>${esc(mail)}</small></span><button class="btn sec" data-act="sair">Sair</button></div></div><p class="mn-ver">Versão ${VERSAO9}</p>`;
+}
+/* menu do síndico, pela conta ou pelo link */
+const podeMenuS9 = () => S.modo==="sindico"?!!S.obra:S.modo==="equipe"&&!!S.user&&!!S.perfil?.aprovado&&ehSindico();
+const barraS9 = () => barra([["inicio",S.modo==="sindico"||S.tela==="obra"?"Relatório":"Início",S.modo==="sindico"||S.tela==="obra"?"clip":"predio"],["menu","Menu","menu"]],S.sinMenu?"menu":"inicio","sin");
+function telaMenuS9(){
+  const conta=S.modo==="equipe", o=conta&&S.tela!=="obra"?(S.obras.find(x=>x.id===S.mnObra)||S.obras[0]):S.obra, c=o?(o===S.obra?calcular(o,S.registros):o._calc):null, meu=o&&o===S.obra, l=(p,ic,t,d)=>linhaMn9(`data-act="mnIr" data-p="${p}" data-ho="${o.id}"`,ic,t,d);
+  let x=topo("Síndico")+`<div class="wrap com-bnav">`+capa9("Menu","Tudo do condomínio em um lugar só");
+  if(!o) x+=`<div class="card vazio">Nenhum condomínio vinculado ainda. Assim que a Vectro vincular o seu, ele aparece aqui.</div>`;
+  else { const n=meu?S.ocorrencias.length:0, w=whatsNum(o.whatsapp||WHATS_PADRAO), st=statusAgora(o);
+    x+=(conta&&S.tela!=="obra"&&S.obras.length>1?`<select class="in mn-s" id="mnObra" aria-label="Escolher o condomínio">${S.obras.map(z=>`<option value="${z.id}" ${z.id===o.id?"selected":""}>${esc(z.nome)}</option>`).join("")}</select>`:`<p class="mn-o" style="margin-top:14px">${esc(o.nome)}</p>`)
+    +`<div class="mn-t"><h2>Acompanhar</h2></div><div class="mn-c">${l("resumo","drone","Como está agora",c?`${Math.round(c.pct)}% limpo. ${esc(st.titulo)}`:esc(st.titulo))}${l("predio","predio","Fachadas","Prédio em 3D e cada lado")}${l("avanco","grafico","Avanço da obra","Quanto já foi feito e o prazo")}${l("dias","cal","Próximos dias","Qual lado vai ser limpo")}${l("diario","clip","Diário de obra","O que foi feito em cada dia")}</div>
+    <div class="mn-t"><h2>Achados e fotos</h2></div><div class="mn-c">${l("oc","alerta","Ocorrências",n?`${plural(n,"registrada","registradas")}, com foto e local`:"Rachaduras e infiltrações encontradas")}${l("fotos","camera","Antes e depois","Fotos da limpeza")}</div>
+    <div class="mn-t"><h2>Moradores</h2></div><div class="mn-c">${l("mural","mega","Mural","Avisos publicados")}<a class="mn-l" href="${esc(`${baseURL()}?${DEMO?"demo=1&":""}c=${o.id}`)}" target="_blank" rel="noopener"><i>${icon("pessoas")}</i><span><b>Página dos moradores</b><small>O que eles veem pelo QR Code</small></span>${icon("seta")}</a></div>
+    <div class="mn-t"><h2>Relatório e contato</h2></div><div class="mn-c">${l("pdf","pdf","Relatório em PDF","Para reunião ou assembleia")}${w?`<a class="mn-l" href="https://wa.me/${w}?text=${encodeURIComponent("Olá, Vectro! Sou síndico do "+o.nome+".")}" target="_blank" rel="noopener"><i>${icon("zap")}</i><span><b>Falar com a Vectro</b><small>Pelo WhatsApp</small></span>${icon("seta")}</a>`:""}</div>`; }
+  if(conta){ const mail=S.user?.email||S.perfil.email||"", nome=S.perfil.nome||mail; x+=`<div class="mn-t"><h2>Conta</h2></div><div class="mn-c"><div class="mn-l mn-u"><i>${esc((nome||"V")[0].toUpperCase())}</i><span><b>${esc(nome)}</b><small>${esc(mail)}</small></span><button class="btn sec" data-act="sair">Sair</button></div></div>`; }
+  return x+`</div>`+barraS9();
+}
+/* abre o relatório já na parte escolhida */
+async function irSecao9(p,id){
+  if(S.obra?.id!==id){ try{ await abrirObra9(id); }catch(e){ console.error(e); if(travou9(e)&&religar9()) return; S.sinMenu=false; return telaErro(e,id); } S.tela="obra"; S.aba="op"; S.acao=null; S.form={}; S.faceSel=null; }
+  S.sinMenu=false; S.animou=true; render(); scrollTo(0,0); if(p==="pdf") return acao("relatorioPDF",document.createElement("button"));
+  if(["oc","fotos"].includes(p)) for(let i=0;i<25&&!S.midiaOk;i++) await new Promise(r=>setTimeout(r,200));
+  const a=document.getElementById("b-"+p); if(!a){ if(p!=="resumo") toast({fotos:"Ainda não há fotos publicadas",mural:"Ainda não há avisos no mural",dias:"Ainda não há dias marcados"}[p]||"Ainda não há nada aqui"); return; }
+  if(p!=="resumo") requestAnimationFrame(()=>scrollTo(0,a.getBoundingClientRect().top+scrollY-118));
+}
+document.addEventListener("change",e=>{ if(e.target.id!=="mnObra") return; S.mnObra=e.target.value; if(homeAtivas().some(o=>o.id===S.mnObra)){ S.hmObra=S.mnObra; S.hmFace=null; } const y=scrollY; render(); scrollTo(0,y); });
 const botaoTempo9 = () => { if(!V3D.ok()) return ""; const r=recJ9(); return `<button class="passo jg-a" data-act="jogar"><span class="ps-ic">${icon("play")}</span><span><b>Take a Time</b><small>${r.p?`Seu recorde: ${fmtNum(r.p)} pontos, nível ${r.f}`:"Jogue e registre seu recorde"}</small></span>${icon("seta")}</button>`; };
 function blocoJogo9(){ const r=recJ9(); if(!V3D.ok()) return ""; setTimeout(carregarRank9,0); return `<button class="jg-c rv" data-act="jogar"><span><b>Pilote o drone</b><small>${r.p?`Seu recorde: ${fmtNum(r.p)} pontos, nível ${r.f}`:"Lave o prédio, desvie do que jogam lá de cima e coloque seu nome no ranking"}</small></span><i>${icon("play")}</i></button><div class="rk-c">${rankHTML9()}</div>`; }
 const FEIO9=/(caralh|porra|buce|puta|viad|merda|cuza|foder|foda|fdp|arromb|pinto|penis|rola|xota|nazis|hitler|macaco|estupr|pau no|vagab|corno)/;
