@@ -1296,7 +1296,7 @@ async function criarFirebase(){
   const F = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
   const app=initializeApp(FIREBASE_CONFIG), auth=A.getAuth(app);
   /* a equipe trabalha em obra, às vezes sem sinal: o que for salvo fica no aparelho e sobe sozinho */
-  let db; try{ db = S.modo==="equipe" && F.persistentLocalCache ? F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})}) : F.getFirestore(app); }catch(e){ db=F.getFirestore(app); }
+  let db; try{ db = S.modo==="equipe" && SS9.get("vx_mem")!=="1" && F.persistentLocalCache ? F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})}) : F.getFirestore(app); }catch(e){ db=F.getFirestore(app); }
   const fila = p => { p.catch(()=>{}); return Promise.race([p, new Promise(ok=>setTimeout(ok, navigator.onLine?9000:400))]); };
   const {doc,getDoc,getDocs,setDoc,updateDoc,addDoc,deleteDoc,collection,writeBatch,serverTimestamp}=F;
   const lista = async ref => (await getDocs(ref)).docs.map(d=>({id:d.id,...d.data()}));
@@ -2261,8 +2261,7 @@ async function homeAcao(t){
     if(!await confirma("Ver vento e chuva?",{texto:"A previsão é gratuita e vem do MET Norway, o instituto de meteorologia da Noruega. O app envia a cidade da obra, e o serviço registra o IP do aparelho. Ao ligar, você aceita os termos dele.",ok:"Aceitar e ligar",nao:"Agora não",ic:"sol",extra:`<p style="margin-top:10px;font-size:15px"><a href="https://docs.api.met.no/doc/TermsOfService" target="_blank" rel="noopener">Ler os termos de uso (em inglês)</a></p>`})) return;
     LS.set("hm_clima","1"); homeAgenda(); return carregarClima(homeObra());
   }
-  $("#app").innerHTML=`<div class="load"><div><div class="spin"></div>Abrindo obra…</div></div>`;
-  try{ await carregarObra(d.ho); if(!S.obra) throw new Error("obra não encontrada"); }catch(e){ console.error(e); return telaErro(e,d.ho); }
+  try{ await abrirObra9(d.ho); }catch(e){ console.error(e); if(travou9(e)&&religar9(d.ho)) return; return telaErro(e,d.ho); }
   S.tela="obra"; S.aba=d.hact==="irAba"?d.ab:"op"; S.acao=d.hact==="abrirAcao"?d.a:null; S.form={}; S.fotoTmp=null; S.animou=false; S.faceSel=null; render(); scrollTo(0,0);
   if(d.hact==="avisoRapido") await acao("avisoRapido",t);
 }
@@ -2615,7 +2614,7 @@ function atualizarCamposAviso(){
   atualizarPreview();
 }
 function telaLinks(){
-  const lm=`${baseURL()}?c=${S.obra.id}`, ls=`${baseURL()}?s=${S.chave}`, le=`${baseURL()}?equipe=1`;
+  const lm=`${baseURL()}?c=${S.obra.id}`, ls=S.chave?`${baseURL()}?s=${S.chave}`:"Carregando o link…", le=`${baseURL()}?equipe=1`;
   return blocoTemplates()+`
   <details class="card gr9"><summary>Link dos moradores</summary>
     <p class="small muted">É o mesmo do QR Code. Não mostra as ocorrências.</p>
@@ -2792,21 +2791,35 @@ function animar(){
    CARREGAMENTO
    ========================================================= */
 const comTempo = (p, ms=20000) => Promise.race([p, new Promise((_,rej)=>setTimeout(()=>rej(new Error("tempo-esgotado")), ms))]);
-async function carregarObra(id, chave, {midia=false}={}){
+/* o banco do celular às vezes congela quando o app volta do segundo plano. Recarrega uma vez, sem a cópia local, e volta para a mesma obra */
+const SS9 = { get:k=>{ try{ return sessionStorage.getItem(k); }catch{ return null; } }, set:(k,v)=>{ try{ v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v); }catch{} } };
+function religar9(id){ if(!navigator.onLine||Date.now()-Number(SS9.get("vx_rl")||0)<180000) return false; SS9.set("vx_rl",String(Date.now())); if(!SS9.get("vx_rl")) return false; SS9.set("vx_mem","1"); if(id) SS9.set("vx_abre",id); location.reload(); return true; }
+const travou9 = e => String(e?.message||e).includes("tempo-esgotado");
+async function abrirObra9(id){
+  const L=S.modo==="equipe"&&!ehSindico()?S.obras.find(o=>o.id===id&&o._regs):null;
+  if(!L){ $("#app").innerHTML=`<div class="load"><div><div class="spin"></div>Abrindo obra…</div></div>`; await carregarObra(id); if(!S.obra) throw new Error("obra não encontrada"); return; }
+  const {_calc,_regs,...o}=L; S.obra=o; S.registros=[..._regs]; if(S.midiaDe!==id){ S.comunicados=[]; S.chave=null; S.fotos=[]; S.ocorrencias=[]; S.midiaOk=false; }
+  S.abrindo=carregarObra(id,null,{fundo:o}).then(ok=>{ if(!ok||S.obra?.id!==id||S.tela!=="obra") return; if(S.aba==="links"&&!S.acao&&!$(".modal")){ const y=scrollY; render(); scrollTo(0,y); } else renderSuave(); })
+    .catch(e=>{ console.warn("obra",e); if(S.obra?.id!==id) return; if(travou9(e)&&!S.acao&&!$(".modal")&&religar9(id)) return; toast("Sem resposta do servidor. Mostrando a última atualização"); }).finally(()=>{ S.abrindo=null; });
+}
+let carga9=0;
+async function carregarObra(id, chave, {midia=false, fundo=null}={}){
   /* primeiro o essencial (abre rápido); fotos e ocorrências, que pesam, chegam logo depois */
-  const equipe=S.modo==="equipe" && !ehSindico();
+  const equipe=S.modo==="equipe" && !ehSindico(), n=++carga9;
   const [obra, reg, com, priv] = await comTempo(Promise.all([
     DB.obra(id),
-    DB.lista("registros",id).catch(e=>{ console.warn("registros",e); return []; }),
+    DB.lista("registros",id).catch(e=>{ console.warn("registros",e); return fundo?S.registros:[]; }),
     DB.lista("comunicados",id).catch(e=>{ console.warn("comunicados",e); return []; }),
-    equipe && S.midiaDe!==id ? DB.privado(id).catch(e=>{ console.warn("privado",e); return {}; }) : Promise.resolve(null)
-  ]));
-  S.obra=obra; if(!obra) return;
+    equipe && (S.midiaDe!==id||!S.chave) ? DB.privado(id).catch(e=>{ console.warn("privado",e); return {}; }) : Promise.resolve(null)
+  ]), fundo?14000:20000);
+  if(fundo&&(n!==carga9||S.obra?.id!==id)) return false;
+  if(!fundo||S.obra===fundo) S.obra=obra; if(!obra) return;
   S.registros=reg; S.comunicados=com;
   S.chave = equipe ? (priv ? priv.chave||null : S.chave) : (chave || S.perfil?.paineis?.[id] || null);
-  S.carregadoEm=Date.now();
+  S.carregadoEm=Date.now(); SS9.set("vx_abre",null);
   if(S.midiaDe!==id){ S.fotos=[]; S.ocorrencias=[]; S.midiaDe=id; S.midiaOk=false; carregarMidia(id).then(()=>{ if(S.obra?.id===id) renderSuave(); }); }
   else if(midia) await carregarMidia(id);
+  return true;
 }
 async function carregarMidia(id){
   const [fot, oc] = await Promise.all([
@@ -3018,7 +3031,7 @@ async function acao(nome, el){
       }
       case "salvarOc": {
         if(!S.fotoTmp) return toast("Tire ou escolha uma foto");
-        if(!S.chave) return toast("Obra sem painel do síndico");
+        if(!S.chave&&S.abrindo) await S.abrindo; if(!S.chave) return toast("Obra sem painel do síndico");
         el.disabled=true; el.dataset.txt=el.textContent; el.textContent="Enviando…";
         await DB.add("ocorrencias",S.chave,{foto:S.fotoTmp, tipo:S.form.tipo||"Rachadura", gravidade:S.form.grav||"Média",
           face:S.form.oface||faceAtual(S.obra)||"norte", andar:val("oandar"), descricao:val("odesc"), data:hojeISO(), autor:S.perfil.nome||""});
@@ -3173,13 +3186,11 @@ async function clique(e){
   if(d.abal){ S.form.abaLista=d.abal; render(); scrollTo(0,0); return; }
   if(d.tpl){ if(val("tplT")!==S._autoT||val("tplM")!==S._autoM) S.form.tplTxt={...(S.form.tplTxt||{}), [S.tpl]:{t:val("tplT"),m:val("tplM")}}; if($("#avData")) atualizarCamposAviso(); S.tpl=d.tpl; render(); return; }
   if(d.abrir){
-    $("#app").innerHTML=`<div class="load"><div><div class="spin"></div>Abrindo obra…</div></div>`;
     try{
-      await carregarObra(d.abrir);
-      if(!S.obra) throw new Error("obra não encontrada");
+      await abrirObra9(d.abrir);
       S.tela="obra"; S.aba="op"; S.acao=null; S.form={}; S.animou=false; S.faceSel=null;
       render(); scrollTo(0,0);
-    }catch(err){ console.error(err); telaErro(err, d.abrir); }
+    }catch(err){ console.error(err); if(travou9(err)&&religar9(d.abrir)) return; telaErro(err, d.abrir); }
     return;
   }
   if(t.parentElement?.dataset?.seg){ const k=t.parentElement.dataset.seg; S.form[k]=t.dataset.v; t.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t)); if(k==="avFace") atualizarCamposAviso(); if(k==="face") medir(); return; }
@@ -3231,8 +3242,11 @@ const estadoNav=()=>S.modo!=="equipe"?0:S.tela==="lista"?0:S.acao?2:1; let navAn
 window.addEventListener("popstate",()=>{ if($(".modal")){ $(".modal").remove(); history.pushState({vx:estadoNav()},""); return; } if(S.modo!=="equipe") return; const n=estadoNav(); if(n) acao(S.acao?"fecharAcao":"voltar"); else if(history.state?.vx) history.back(); });
 const faixaNet=()=>{ let f=$("#net"); if(!f){ f=document.createElement("div"); f.id="net"; f.setAttribute("role","status"); document.body.appendChild(f); } f.textContent=S.modo==="equipe"?"Sem internet. Pode continuar: o que salvar sobe sozinho quando o sinal voltar.":"Sem internet. Mostrando a última atualização."; f.hidden=navigator.onLine; };
 addEventListener("online",()=>{ faixaNet(); toast("Conexão de volta"); checarNovidade(); }); addEventListener("offline",faixaNet); faixaNet();
+let saiu9=0;
 document.addEventListener("visibilitychange",()=>{
-  if(document.hidden) return;
+  if(document.hidden){ saiu9=Date.now(); return; }
+  /* voltou do segundo plano: confere se o banco ainda responde */
+  if(!DEMO&&S.modo==="equipe"&&S.user&&S.perfil?.aprovado&&saiu9&&Date.now()-saiu9>60000&&navigator.onLine) comTempo(DB.perfil(S.user.uid),12000).catch(e=>{ if(travou9(e)&&!document.hidden&&!S.acao&&!$(".modal")&&!["config","links"].includes(S.aba)) religar9(S.tela==="obra"?S.obra?.id:null); });
   if(S.obra && Date.now()-(S.carregadoEm||0)>20000) checarNovidade();
   if(S.tela==="lista" && Date.now()-(S.listaEm||0)>20000) homeNovidade();
 });
@@ -3955,13 +3969,13 @@ document.addEventListener("change",async e=>{ const i=e.target,f=i.files?.[0]; i
       if(p) await carregarObra(p.obraId, params.get("s"));
       return render();
     }
-  }catch(e){ console.error(e); return telaErro(e); }
+  }catch(e){ console.error(e); if(travou9(e)&&religar9()) return; return telaErro(e); }
   DB.onAuth(async u=>{
     S.user=u; S.perfil = u ? await DB.perfil(u.uid).catch(()=>null) : null;
     if(u && !S.perfil && S.cadastrando) return;
     if(u){ try{ localStorage.setItem("vectroEquipe","1"); }catch{} }
-    try{ if(S.perfil?.aprovado){ await comTempo(carregarLista()); S.tela="lista"; } render(); scrollTo(0,0); }
-    catch(e){ console.error(e); telaErro(e); }
+    try{ if(S.perfil?.aprovado){ await comTempo(carregarLista()); S.tela="lista"; const v=SS9.get("vx_abre"); SS9.set("vx_abre",null); if(v&&S.obras.some(o=>o.id===v)){ await abrirObra9(v); S.tela="obra"; S.aba="op"; S.acao=null; S.animou=false; } } render(); scrollTo(0,0); }
+    catch(e){ console.error(e); if(travou9(e)&&religar9()) return; telaErro(e); }
   });
 })();
 
